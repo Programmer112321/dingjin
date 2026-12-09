@@ -99,6 +99,7 @@ resources:
       <a class="hp-more" href="news.html">All news →</a>
     </div>
     <ul class="hp-news">
+      <li><span class="hp-date">2026-12-08</span><span class="hp-tag">Publication</span><span class="hp-news-title"><a href="https://doi.org/10.1016/j.rse.2026.115823" target="_blank">Local-scale bias in global forest biomass products</a>, <em>Remote Sensing of Environment</em></span></li>
       <li><span class="hp-date">2026-10-20</span><span class="hp-tag">Honour</span><span class="hp-news-title">Third place, Student Poster Competition, GIS Day at OSU</span></li>
       <li><span class="hp-date">2026-10-08</span><span class="hp-tag">Talk · Poster</span><span class="hp-news-title">Urban forest cooling talk and biomass-map poster at the SAF National Convention, Tacoma</span></li>
       <li><span class="hp-date">2026</span><span class="hp-tag">Preprint</span><span class="hp-news-title"><a href="https://doi.org/10.2139/ssrn.7287457" target="_blank">Local-scale bias in global forest biomass products</a> posted on SSRN</span></li>

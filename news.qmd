@@ -8,6 +8,13 @@ format:
 
 # 2026
 
+<div class="text-muted mt-4">8 Dec 2026</div>
+<h5><strong>New Paper Published in <em>Remote Sensing of Environment</em></strong></h5>
+<p>Comparing two global biomass products (ESA CCI Biomass and GEDI L4B) with USDA Forest Inventory and Analysis plots on U.S. Tribal lands, this study shows that local-scale bias in global aboveground biomass maps is closely linked to forest structural diversity and stand density, and that accounting for these factors greatly reduces prediction error.</p>
+<p><small class="text-muted">Chu, D., Yang, H., Costanza, J. K., Yang, J., Murray, B., Mosely, J., &amp; Zhai, L. (2027). <em>Remote Sensing of Environment</em>, 350, 115823. DOI: 10.1016/j.rse.2026.115823</small></p>
+<a href="https://doi.org/10.1016/j.rse.2026.115823" class="btn btn-primary" target="_blank">Read Paper</a>
+<a href="projects_forest_agb.qmd" class="btn btn-outline-primary">About this research</a>
+
 <div class="text-muted mt-4">7–8 Oct 2026</div>
 <h5><strong>SAF National Convention, Tacoma, Washington, USA</strong></h5>
 <p>Dingjin presented two studies at the 2026 Society of American Foresters (SAF) National Convention:</p>

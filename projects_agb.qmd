@@ -1,18 +1,18 @@
 ---
-title: "Opening the preprint…"
+title: "Opening the paper…"
 search: false
 format:
   html:
     include-in-header:
       text: |
-        <meta http-equiv="refresh" content="0; url=https://doi.org/10.2139/ssrn.7287457">
+        <meta http-equiv="refresh" content="0; url=https://doi.org/10.1016/j.rse.2026.115823">
         <meta name="robots" content="noindex">
-        <script>window.location.replace("https://doi.org/10.2139/ssrn.7287457");</script>
+        <script>window.location.replace("https://doi.org/10.1016/j.rse.2026.115823");</script>
 ---
 
 <!-- This address is encoded in the QR code printed on the 2026 SAF / GIS Day poster.
-     Keep it redirecting to the preprint. The research page now lives at projects_forest_agb.qmd. -->
+     Keep it redirecting to the paper (RSE; was the SSRN preprint until 2026-12-08). The research page now lives at projects_forest_agb.qmd. -->
 
-Redirecting to the preprint *Local-scale bias in global products of forest aboveground biomass related to structural diversity, stand density, and forest age* (SSRN, 2026).
+Redirecting to the paper *Local-scale bias in global products of forest aboveground biomass related to structural diversity and stand density* (Remote Sensing of Environment, 2027).
 
-If nothing happens, [open the preprint](https://doi.org/10.2139/ssrn.7287457), or visit the [Forest Above-Ground Biomass research page](projects_forest_agb.qmd).
+If nothing happens, [open the paper](https://doi.org/10.1016/j.rse.2026.115823), or visit the [Forest Above-Ground Biomass research page](projects_forest_agb.qmd).

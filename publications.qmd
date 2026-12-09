@@ -1,22 +1,20 @@
 ---
 title: "Publications"
-description: "Preprints and peer-reviewed publications by Dingjin Chu."
+description: "Peer-reviewed publications by Dingjin Chu."
 ---
 
 [Google Scholar](https://scholar.google.com/citations?user=XzIFKvMAAAAJ&hl=en){.btn .btn-outline-secondary target="_blank"}
 [ResearchGate](https://www.researchgate.net/profile/Dingjin-Chu/publications?sorting=recentlyAdded){.btn .btn-outline-secondary target="_blank"}
 [Download CV (PDF)](doc/DingjinChu_CV.pdf){.btn .btn-primary}
 
-## Preprints
-
-1. **Chu, D.**, Yang, H., Costanza, J. K., Yang, J., Murray, B., Mosely, J., & Zhai, L. (2026). Local-scale bias in global products of forest aboveground biomass related to structural diversity, stand density, and forest age. *SSRN preprint.* [doi:10.2139/ssrn.7287457](https://doi.org/10.2139/ssrn.7287457)
-
 ## Peer-reviewed publications
 
-1. **Chu, D.**, Zhang, L., Wu, H., He, H., & Ren, X. (2026). Future climate extremes enhance interannual variability of net primary production in Central Asia. *Environmental Research Letters.* [doi:10.1088/1748-9326/ae6dd4](https://doi.org/10.1088/1748-9326/ae6dd4)
+1. **Chu, D.**, Yang, H., Costanza, J. K., Yang, J., Murray, B., Mosely, J., & Zhai, L. (2027). Local-scale bias in global products of forest aboveground biomass related to structural diversity and stand density. *Remote Sensing of Environment*, 350, 115823. [doi:10.1016/j.rse.2026.115823](https://doi.org/10.1016/j.rse.2026.115823)
 
-2. Wu, H., Zhang, L., He, H., Ren, X., Zhang, M., **Chu, D.**, & Zheng, Y. (2025). Enhanced interannual variability of the terrestrial carbon sink in China under high emissions. *Environmental Research Letters.*
+2. **Chu, D.**, Zhang, L., Wu, H., He, H., & Ren, X. (2026). Future climate extremes enhance interannual variability of net primary production in Central Asia. *Environmental Research Letters.* [doi:10.1088/1748-9326/ae6dd4](https://doi.org/10.1088/1748-9326/ae6dd4)
 
-3. **Chu, D.**, He, K., Lin, S., Zuo, Y., & Chen, X. (2022). Comparison of forest and shrublands in potentially afforested areas based on remote sensing and field surveys. *Acta Ecologica Sinica*, 42(18), 7362–7371. [doi:10.5846/stxb202203210685](https://doi.org/10.5846/stxb202203210685) *(in Chinese)*
+3. Wu, H., Zhang, L., He, H., Ren, X., Zhang, M., **Chu, D.**, & Zheng, Y. (2025). Enhanced interannual variability of the terrestrial carbon sink in China under high emissions. *Environmental Research Letters.*
 
-4. Chen, X., Li, Y., Zuo, Y., Lin, S., **Chu, D.**, & He, K. (2022). Effects of stand characteristics on herbaceous diversity. *Acta Botanica Boreali-Occidentalia Sinica*, 42(08), 1396–1407. [doi:10.7606/j.issn.1000-4025.2022.08.1396](https://doi.org/10.7606/j.issn.1000-4025.2022.08.1396) *(in Chinese)*
+4. **Chu, D.**, He, K., Lin, S., Zuo, Y., & Chen, X. (2022). Comparison of forest and shrublands in potentially afforested areas based on remote sensing and field surveys. *Acta Ecologica Sinica*, 42(18), 7362–7371. [doi:10.5846/stxb202203210685](https://doi.org/10.5846/stxb202203210685) *(in Chinese)*
+
+5. Chen, X., Li, Y., Zuo, Y., Lin, S., **Chu, D.**, & He, K. (2022). Effects of stand characteristics on herbaceous diversity. *Acta Botanica Boreali-Occidentalia Sinica*, 42(08), 1396–1407. [doi:10.7606/j.issn.1000-4025.2022.08.1396](https://doi.org/10.7606/j.issn.1000-4025.2022.08.1396) *(in Chinese)*
