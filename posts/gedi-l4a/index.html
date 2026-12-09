@@ -2,7 +2,7 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.8.26">
+<meta name="generator" content="quarto-1.6.42">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
@@ -23,9 +23,8 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span { line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -36,7 +35,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -68,21 +67,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="../../site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="../../">
 <link href="../../photo/icons/favicon_satellite.svg" rel="icon" type="image/svg+xml">
-<script src="../../site_libs/quarto-html/quarto.js" type="module"></script>
-<script src="../../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
-<script src="../../site_libs/quarto-html/axe/axe-check.js" type="module"></script>
+<script src="../../site_libs/quarto-html/quarto.js"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b758ccaa5987ceb1b75504551e579abf.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-587c61ba64f3a5504c4d52d930310e48.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-24772959a0e306aba8d7698078628ce7.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-e31584831b205ffbb2d98406f31c2a5b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ddd961a2510921635943dfbbd19534c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-ae2d0dcda2edce4ab590422bb373b64f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -149,7 +144,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+      if (mathElements[i].tagName == "SPAN") {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -176,169 +171,7 @@ window.Quarto = {
 <meta name="twitter:card" content="summary_large_image">
 </head>
 
-<body class="nav-fixed fullcontent quarto-light"><script id="quarto-html-before-body" type="application/javascript">
-    const toggleBodyColorMode = (bsSheetEl) => {
-      const mode = bsSheetEl.getAttribute("data-mode");
-      const bodyEl = window.document.querySelector("body");
-      if (mode === "dark") {
-        bodyEl.classList.add("quarto-dark");
-        bodyEl.classList.remove("quarto-light");
-      } else {
-        bodyEl.classList.add("quarto-light");
-        bodyEl.classList.remove("quarto-dark");
-      }
-    }
-    const toggleBodyColorPrimary = () => {
-      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
-      if (bsSheetEl) {
-        toggleBodyColorMode(bsSheetEl);
-      }
-    }
-    const setColorSchemeToggle = (alternate) => {
-      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
-      for (let i=0; i < toggles.length; i++) {
-        const toggle = toggles[i];
-        if (toggle) {
-          if (alternate) {
-            toggle.classList.add("alternate");
-          } else {
-            toggle.classList.remove("alternate");
-          }
-        }
-      }
-    };
-    const toggleColorMode = (alternate) => {
-      // Switch the stylesheets
-      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
-      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
-      manageTransitions('#quarto-margin-sidebar .nav-link', false);
-      if (alternate) {
-        // note: dark is layered on light, we don't disable primary!
-        enableStylesheet(alternateStylesheets);
-        for (const sheetNode of alternateStylesheets) {
-          if (sheetNode.id === "quarto-bootstrap") {
-            toggleBodyColorMode(sheetNode);
-          }
-        }
-      } else {
-        disableStylesheet(alternateStylesheets);
-        enableStylesheet(primaryStylesheets)
-        toggleBodyColorPrimary();
-      }
-      manageTransitions('#quarto-margin-sidebar .nav-link', true);
-      // Switch the toggles
-      setColorSchemeToggle(alternate)
-      // Hack to workaround the fact that safari doesn't
-      // properly recolor the scrollbar when toggling (#1455)
-      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
-        manageTransitions("body", false);
-        window.scrollTo(0, 1);
-        setTimeout(() => {
-          window.scrollTo(0, 0);
-          manageTransitions("body", true);
-        }, 40);
-      }
-    }
-    const disableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        stylesheet.rel = 'disabled-stylesheet';
-      }
-    }
-    const enableStylesheet = (stylesheets) => {
-      for (let i=0; i < stylesheets.length; i++) {
-        const stylesheet = stylesheets[i];
-        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
-          stylesheet.rel = 'stylesheet';
-        }
-      }
-    }
-    const manageTransitions = (selector, allowTransitions) => {
-      const els = window.document.querySelectorAll(selector);
-      for (let i=0; i < els.length; i++) {
-        const el = els[i];
-        if (allowTransitions) {
-          el.classList.remove('notransition');
-        } else {
-          el.classList.add('notransition');
-        }
-      }
-    }
-    const isFileUrl = () => {
-      return window.location.protocol === 'file:';
-    }
-    const hasAlternateSentinel = () => {
-      let styleSentinel = getColorSchemeSentinel();
-      if (styleSentinel !== null) {
-        return styleSentinel === "alternate";
-      } else {
-        return false;
-      }
-    }
-    const setStyleSentinel = (alternate) => {
-      const value = alternate ? "alternate" : "default";
-      if (!isFileUrl()) {
-        window.localStorage.setItem("quarto-color-scheme", value);
-      } else {
-        localAlternateSentinel = value;
-      }
-    }
-    const getColorSchemeSentinel = () => {
-      if (!isFileUrl()) {
-        const storageValue = window.localStorage.getItem("quarto-color-scheme");
-        return storageValue != null ? storageValue : localAlternateSentinel;
-      } else {
-        return localAlternateSentinel;
-      }
-    }
-    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
-      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
-      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
-      let newTheme = '';
-      if(authorPrefersDark) {
-        newTheme = isAlternate ? baseTheme : alternateTheme;
-      } else {
-        newTheme = isAlternate ? alternateTheme : baseTheme;
-      }
-      const changeGiscusTheme = () => {
-        // From: https://github.com/giscus/giscus/issues/336
-        const sendMessage = (message) => {
-          const iframe = document.querySelector('iframe.giscus-frame');
-          if (!iframe) return;
-          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
-        }
-        sendMessage({
-          setConfig: {
-            theme: newTheme
-          }
-        });
-      }
-      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
-      if (isGiscussLoaded) {
-        changeGiscusTheme();
-      }
-    };
-    const authorPrefersDark = false;
-    const darkModeDefault = authorPrefersDark;
-      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
-    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
-    // Dark / light mode switch
-    window.quartoToggleColorScheme = () => {
-      // Read the current dark / light value
-      let toAlternate = !hasAlternateSentinel();
-      toggleColorMode(toAlternate);
-      setStyleSentinel(toAlternate);
-      toggleGiscusIfUsed(toAlternate, darkModeDefault);
-      window.dispatchEvent(new Event('resize'));
-    };
-    // Switch to dark mode if need be
-    if (hasAlternateSentinel()) {
-      toggleColorMode(true);
-    } else {
-      toggleColorMode(false);
-    }
-  </script>
+<body class="nav-fixed fullcontent">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -504,7 +337,6 @@ window.Quarto = {
 <!-- main -->
 <main class="content" id="quarto-document-content">
 
-
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">GEDI L4A Above-Ground Biomass at NEON SCBI: Comparison with NEON AOP and 3DEP Allometric Estimates</h1>
@@ -581,35 +413,35 @@ window.Quarto = {
 <section id="setup" class="level2">
 <h2 class="anchored" data-anchor-id="setup">Setup</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"rGEDI"</span>, <span class="st">"hdf5r"</span>, <span class="st">"neonUtilities"</span>, <span class="st">"lidR"</span>,</span>
+<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">install.packages</span>(<span class="fu">c</span>(<span class="st">"rGEDI"</span>, <span class="st">"hdf5r"</span>, <span class="st">"neonUtilities"</span>, <span class="st">"lidR"</span>,</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"sf"</span>, <span class="st">"terra"</span>, <span class="st">"exactextractr"</span>,</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"ggplot2"</span>, <span class="st">"dplyr"</span>, <span class="st">"tidyr"</span>, <span class="st">"patchwork"</span>,</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"leaflet"</span>, <span class="st">"scales"</span>, <span class="st">"viridis"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>                   <span class="st">"leaflet"</span>, <span class="st">"scales"</span>, <span class="st">"viridis"</span>))</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(hdf5r);         <span class="fu">library</span>(rGEDI)</span>
+<div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(hdf5r);         <span class="fu">library</span>(rGEDI)</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(neonUtilities); <span class="fu">library</span>(lidR)</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(sf);            <span class="fu">library</span>(terra);    <span class="fu">library</span>(exactextractr)</span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2);       <span class="fu">library</span>(dplyr);    <span class="fu">library</span>(tidyr)</span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork);     <span class="fu">library</span>(leaflet);  <span class="fu">library</span>(scales)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(patchwork);     <span class="fu">library</span>(leaflet);  <span class="fu">library</span>(scales)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <hr>
 </section>
 <section id="step-1-define-study-area" class="level2">
 <h2 class="anchored" data-anchor-id="step-1-define-study-area">Step 1 — Define Study Area</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>scbi <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
+<div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>scbi <span class="ot">&lt;-</span> <span class="fu">list</span>(</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">name     =</span> <span class="st">"NEON SCBI — Smithsonian Conservation Biology Institute"</span>,</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">lon_min  =</span> <span class="sc">-</span><span class="fl">78.20</span>, <span class="at">lat_min =</span> <span class="fl">38.85</span>,</span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">lon_max  =</span> <span class="sc">-</span><span class="fl">78.10</span>, <span class="at">lat_max =</span> <span class="fl">38.95</span>,</span>
 <span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">utm_e    =</span> <span class="dv">747300</span>, <span class="at">utm_n   =</span> <span class="dv">4308500</span>   <span class="co"># tower coords, UTM Zone 17N</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The interactive map below shows GEDI orbital track geometry over SCBI (satellite base layer, zoom in to see individual tracks).</p>
 <div class="cell">
 <div class="cell-output-display">
-<div class="leaflet html-widget html-fill-item" id="htmlwidget-67d896b732be25c397c9" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-67d896b732be25c397c9">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}},"zoomControl":true},"calls":[{"method":"addProviderTiles","args":["Esri.WorldImagery",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addPolylines","args":[[[[{"lng":[-78.242,-78.11200000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.242,-78.11200000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.23660000000001,-78.10660000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.23660000000001,-78.10660000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2312,-78.10120000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2312,-78.10120000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.22580000000001,-78.09580000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.22580000000001,-78.09580000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2204,-78.0904],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2204,-78.0904],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.215,-78.08500000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.215,-78.08500000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.20960000000001,-78.07960000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.20960000000001,-78.07960000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2042,-78.0742],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2042,-78.0742],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.19880000000001,-78.06880000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.19880000000001,-78.06880000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.1934,-78.0634],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.1934,-78.0634],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addRectangles","args":[38.85,-78.2,38.95,-78.09999999999999,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":2.5,"opacity":0.5,"fill":false,"fillColor":"red","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,"NEON SCBI",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addMarkers","args":[38.955,-78.15000000000001,{"iconUrl":{"data":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGP6zwAAAgcBApocMXEAAAAASUVORK5CYII=","index":0},"iconWidth":1,"iconHeight":1},null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},null,null,null,null,"NEON SCBI",{"interactive":false,"permanent":true,"direction":"top","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"style":{"font-weight":"bold","color":"#e74c3c","background":"transparent","border":"none","box-shadow":"none"},"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#1a7a1a","red"],"labels":["GEDI Orbital Tracks","SCBI Boundary"],"na_color":null,"na_label":"NA","opacity":1,"position":"bottomleft","type":"unknown","title":"GEDI L4A Coverage","extra":null,"layerId":null,"className":"info legend","group":null}]}],"limits":{"lat":[38.83646422935433,38.96353577064566],"lng":[-78.242,-78.0634]},"setView":[[38.9,-78.15000000000001],12,[]]},"evals":[],"jsHooks":[]}</script>
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-5224564164d988c41db0" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-5224564164d988c41db0">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}},"zoomControl":true},"calls":[{"method":"addProviderTiles","args":["Esri.WorldImagery",null,null,{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addPolylines","args":[[[[{"lng":[-78.242,-78.11200000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.242,-78.11200000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.23660000000001,-78.10660000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.23660000000001,-78.10660000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2312,-78.10120000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2312,-78.10120000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.22580000000001,-78.09580000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.22580000000001,-78.09580000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2204,-78.0904],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2204,-78.0904],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.215,-78.08500000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.215,-78.08500000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.20960000000001,-78.07960000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.20960000000001,-78.07960000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2042,-78.0742],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.2042,-78.0742],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.19880000000001,-78.06880000000001],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.19880000000001,-78.06880000000001],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.1934,-78.0634],"lat":[38.83646422935433,38.96353577064566]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addPolylines","args":[[[[{"lng":[-78.1934,-78.0634],"lat":[38.96353577064566,38.83646422935433]}]]],null,null,{"interactive":true,"className":"","stroke":true,"color":"#1a7a1a","weight":1.5,"opacity":0.75,"fill":false,"fillColor":"#1a7a1a","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addRectangles","args":[38.85,-78.2,38.95,-78.09999999999999,null,null,{"interactive":true,"className":"","stroke":true,"color":"red","weight":2.5,"opacity":0.5,"fill":false,"fillColor":"red","fillOpacity":0.2,"smoothFactor":1,"noClip":false},null,null,"NEON SCBI",{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addMarkers","args":[38.955,-78.15000000000001,{"iconUrl":{"data":"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR4nGP6zwAAAgcBApocMXEAAAAASUVORK5CYII=","index":0},"iconWidth":1,"iconHeight":1},null,null,{"interactive":true,"draggable":false,"keyboard":true,"title":"","alt":"","zIndexOffset":0,"opacity":1,"riseOnHover":false,"riseOffset":250},null,null,null,null,"NEON SCBI",{"interactive":false,"permanent":true,"direction":"top","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"style":{"font-weight":"bold","color":"#e74c3c","background":"transparent","border":"none","box-shadow":"none"},"className":"","sticky":true},null]},{"method":"addLegend","args":[{"colors":["#1a7a1a","red"],"labels":["GEDI Orbital Tracks","SCBI Boundary"],"na_color":null,"na_label":"NA","opacity":1,"position":"bottomleft","type":"unknown","title":"GEDI L4A Coverage","extra":null,"layerId":null,"className":"info legend","group":null}]}],"limits":{"lat":[38.83646422935433,38.96353577064566],"lng":[-78.242,-78.0634]},"setView":[[38.9,-78.15000000000001],12,[]]},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <hr>
@@ -617,7 +449,7 @@ window.Quarto = {
 <section id="step-2-download-gedi-l4a-granules" class="level2">
 <h2 class="anchored" data-anchor-id="step-2-download-gedi-l4a-granules">Step 2 — Download GEDI L4A Granules</h2>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(httr); <span class="fu">library</span>(jsonlite)</span>
+<div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(httr); <span class="fu">library</span>(jsonlite)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>gedi_finder <span class="ot">&lt;-</span> <span class="cf">function</span>(r, <span class="at">product=</span><span class="st">"GEDI04_A"</span>) {</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>  url <span class="ot">&lt;-</span> <span class="fu">paste0</span>(<span class="st">"https://lpdaacsvc.cr.usgs.gov/services/gedifinder"</span>,</span>
@@ -631,7 +463,7 @@ window.Quarto = {
 <span id="cb4-12"><a href="#cb4-12" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"SCBI granules:"</span>, <span class="fu">length</span>(scbi_granules), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
 <span id="cb4-13"><a href="#cb4-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb4-14"><a href="#cb4-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Requires NASA EarthData account (free): https://urs.earthdata.nasa.gov</span></span>
-<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">gediDownload</span>(<span class="at">filepath=</span>scbi_granules, <span class="at">outdir=</span><span class="st">"data/gedi_l4a_scbi"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb4-15"><a href="#cb4-15" aria-hidden="true" tabindex="-1"></a><span class="fu">gediDownload</span>(<span class="at">filepath=</span>scbi_granules, <span class="at">outdir=</span><span class="st">"data/gedi_l4a_scbi"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <blockquote class="blockquote">
 <p>Each granule is 500 MB–2 GB. For a small bounding box, 1–3 granules typically suffice and download in under 30 minutes.</p>
@@ -642,7 +474,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="step-3-extract-agbd-from-hdf5">Step 3 — Extract AGBD from HDF5</h2>
 <p>GEDI L4A files follow the same 8-beam HDF5 structure as L2A, with AGBD and its 90% prediction interval stored per footprint.</p>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>extract_l4a <span class="ot">&lt;-</span> <span class="cf">function</span>(h5_path, region) {</span>
+<div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>extract_l4a <span class="ot">&lt;-</span> <span class="cf">function</span>(h5_path, region) {</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  h5    <span class="ot">&lt;-</span> H5File<span class="sc">$</span><span class="fu">new</span>(h5_path, <span class="at">mode=</span><span class="st">"r"</span>)</span>
 <span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  beams <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"BEAM0000"</span>,<span class="st">"BEAM0001"</span>,<span class="st">"BEAM0010"</span>,<span class="st">"BEAM0011"</span>,</span>
 <span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>             <span class="st">"BEAM0101"</span>,<span class="st">"BEAM0110"</span>,<span class="st">"BEAM1000"</span>,<span class="st">"BEAM1011"</span>)</span>
@@ -676,7 +508,7 @@ window.Quarto = {
 <span id="cb5-32"><a href="#cb5-32" aria-hidden="true" tabindex="-1"></a>scbi_clean <span class="ot">&lt;-</span> scbi_raw <span class="sc">|&gt;</span></span>
 <span id="cb5-33"><a href="#cb5-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(quality <span class="sc">==</span> <span class="dv">1</span>, degrade <span class="sc">==</span> <span class="dv">0</span>, agbd <span class="sc">&gt;=</span> <span class="dv">0</span>, agbd <span class="sc">&lt;</span> <span class="dv">1500</span>)</span>
 <span id="cb5-34"><a href="#cb5-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Quality-passing footprints:"</span>, <span class="fu">nrow</span>(scbi_clean), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb5-35"><a href="#cb5-35" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span>(<span class="st">"Quality-passing footprints:"</span>, <span class="fu">nrow</span>(scbi_clean), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>Quality flags:</p>
 <table class="caption-top table">
@@ -713,7 +545,7 @@ window.Quarto = {
 <section id="neon-aop-2019-chm" class="level3">
 <h3 class="anchored" data-anchor-id="neon-aop-2019-chm">NEON AOP 2019 CHM</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(neonUtilities)</span>
+<div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(neonUtilities)</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">byTileAOP</span>(</span>
 <span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpID     =</span> <span class="st">"DP3.30015.001"</span>,   <span class="co"># Ecosystem structure — CHM</span></span>
@@ -728,13 +560,13 @@ window.Quarto = {
 <span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>chm_neon <span class="ot">&lt;-</span> <span class="fu">list.files</span>(<span class="st">"data/neon_chm_scbi"</span>, <span class="st">"</span><span class="sc">\\</span><span class="st">.tif$"</span>,</span>
 <span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>                        <span class="at">recursive=</span><span class="cn">TRUE</span>, <span class="at">full.names=</span><span class="cn">TRUE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(rast) <span class="sc">|&gt;</span> <span class="fu">sprc</span>() <span class="sc">|&gt;</span> <span class="fu">mosaic</span>() <span class="sc">|&gt;</span> <span class="fu">project</span>(<span class="st">"EPSG:4326"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">lapply</span>(rast) <span class="sc">|&gt;</span> <span class="fu">sprc</span>() <span class="sc">|&gt;</span> <span class="fu">mosaic</span>() <span class="sc">|&gt;</span> <span class="fu">project</span>(<span class="st">"EPSG:4326"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="dep-lidar-2017-chm" class="level3">
 <h3 class="anchored" data-anchor-id="dep-lidar-2017-chm">3DEP LiDAR (~2017) CHM</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(httr); <span class="fu">library</span>(jsonlite); <span class="fu">library</span>(lidR)</span>
+<div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(httr); <span class="fu">library</span>(jsonlite); <span class="fu">library</span>(lidR)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>tnm_url <span class="ot">&lt;-</span> <span class="fu">paste0</span>(</span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://tnmaccess.nationalmap.gov/api/v1/products?"</span>,</span>
@@ -756,13 +588,13 @@ window.Quarto = {
 <span id="cb7-20"><a href="#cb7-20" aria-hidden="true" tabindex="-1"></a>ctg_norm <span class="ot">&lt;-</span> <span class="fu">normalize_height</span>(ctg, <span class="fu">knnidw</span>(<span class="at">k=</span><span class="dv">8</span>, <span class="at">p=</span><span class="dv">2</span>))</span>
 <span id="cb7-21"><a href="#cb7-21" aria-hidden="true" tabindex="-1"></a>chm_3dep <span class="ot">&lt;-</span> <span class="fu">rasterize_canopy</span>(ctg_norm, <span class="at">res=</span><span class="dv">1</span>,</span>
 <span id="cb7-22"><a href="#cb7-22" aria-hidden="true" tabindex="-1"></a>              <span class="at">algorithm=</span><span class="fu">pitfree</span>(<span class="fu">c</span>(<span class="dv">0</span>,<span class="dv">2</span>,<span class="dv">5</span>,<span class="dv">10</span>,<span class="dv">15</span>,<span class="dv">20</span>), <span class="fu">c</span>(<span class="dv">0</span>,<span class="fl">1.5</span>))) <span class="sc">|&gt;</span></span>
-<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">project</span>(<span class="st">"EPSG:4326"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb7-23"><a href="#cb7-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">project</span>(<span class="st">"EPSG:4326"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 </section>
 <section id="extract-chm-at-gedi-footprints-and-convert-to-agbd" class="level3">
 <h3 class="anchored" data-anchor-id="extract-chm-at-gedi-footprints-and-convert-to-agbd">Extract CHM at GEDI Footprints and Convert to AGBD</h3>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(exactextractr)</span>
+<div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(exactextractr)</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>chm_to_agbd <span class="ot">&lt;-</span> <span class="cf">function</span>(h) <span class="fu">pmax</span>(<span class="dv">20</span>, <span class="fl">0.90</span> <span class="sc">*</span> h<span class="sc">^</span><span class="fl">1.65</span>)</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a></span>
@@ -782,7 +614,7 @@ window.Quarto = {
 <span id="cb8-18"><a href="#cb8-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(</span>
 <span id="cb8-19"><a href="#cb8-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">agbd_neon =</span> <span class="fu">chm_to_agbd</span>(neon_chm),</span>
 <span id="cb8-20"><a href="#cb8-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">agbd_3dep =</span> <span class="fu">chm_to_agbd</span>(dep_chm <span class="sc">-</span> <span class="fl">1.0</span>)   <span class="co"># −1 m to account for ~2yr growth offset</span></span>
-<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb8-21"><a href="#cb8-21" aria-hidden="true" tabindex="-1"></a>  )</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <p>The −1 m correction on 3DEP CHM accounts for the ~2-year temporal gap: at SCBI, temperate deciduous forest grows ~0.3–0.5 m/yr in height, so the 2017 acquisition underestimates 2019-era heights by roughly 1 m.</p>
 <hr>
@@ -874,8 +706,8 @@ and will be treated as NA</code></pre>
 and will be treated as NA</code></pre>
 </div>
 <div class="cell-output-display">
-<div class="leaflet html-widget html-fill-item" id="htmlwidget-e679168a115b62f0ecd3" style="width:100%;height:464px;"></div>
-<script type="application/json" data-for="htmlwidget-e679168a115b62f0ecd3">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldImagery",null,"Satellite",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["OpenStreetMap",null,"OpenStreetMap",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[38.90150031358519,38.90182328191178,38.90214453600071,38.90246589470748,38.90278774221822,38.90311012484005,38.90343254326838,38.90375366135391,38.90407744253041,38.90439965958366,38.90472245210199,38.90504534581095,38.89412075797376,38.89443956087273,38.89476017353667,38.89507960251593,38.89539911522166,38.89572098736221,38.89604108439814,38.89636130405046,38.89668218905046,38.89700238714957,38.89732197304668,38.89764246535228,38.89796304598258,38.89828223456914,38.89860593284138,38.89892937292514,38.89925314719193,38.89957527205147,38.89989779860375,38.90021759511581,38.9005387492471,38.90086089451988,38.90150445451683,38.90182655957755,38.90214513513787,38.90278648816717,38.90311210734884,38.90472380636795],[-78.19758063853011,-78.19706619449332,-78.19655387161222,-78.19604142098267,-78.19552836798681,-78.19501465477538,-78.19450089892086,-78.19398875160371,-78.19347331447307,-78.19295981173823,-78.1924455988063,-78.19193126217631,-78.19789642416809,-78.19738706722612,-78.19687569726447,-78.19636553755488,-78.19585523090412,-78.19534233472002,-78.19483129912804,-78.19432008877079,-78.19380812490705,-78.19329686579994,-78.19278623628816,-78.19227460819791,-78.19176286616609,-78.19125258575571,-78.1907374293427,-78.19022254577902,-78.18970730367309,-78.18919383782574,-78.18867994565969,-78.18816899117708,-78.18765658221285,-78.18714311256987,-78.18611696836913,-78.18560355223528,-78.1850939288889,-78.18407017621321,-78.18355299533842,-78.18098471149129],4,null,"GEDI L4A AGBD",{"interactive":true,"className":"","stroke":false,"color":"#03F","weight":5,"opacity":0.5,"fill":true,"fillColor":["#20A386","#297B8E","transparent","#27AD81","#6CCD5A","transparent","#287C8E","#3F4889","#481A6C","#38588C","#482979","#2B748E","#460B5E","#25858E","#481F70","transparent","#460A5D","#482979","#443983","#453681","#482172","#48186A","#2F6C8E","#26828E","#3DBC74","#55C667","#433E85","#228C8D","#472D7B","transparent","transparent","#21918C","transparent","#470E61","#460B5E","#46095C","#20938C","#32648E","#F0E51C","#460B5E"],"fillOpacity":0.85},null,null,["<b>GEDI AGBD:<\/b> 252.6 Mg/ha<br><b>90% PI:<\/b> [112.6, 448.5] Mg/ha<br><b>NEON allometric AGBD:<\/b> 154.1 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 134.8 Mg/ha","<b>GEDI AGBD:<\/b> 194 Mg/ha<br><b>90% PI:<\/b> [74.8, 369] Mg/ha<br><b>NEON allometric AGBD:<\/b> 15.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 34.8 Mg/ha","<b>GEDI AGBD:<\/b> 410.9 Mg/ha<br><b>90% PI:<\/b> [224.5, 653.1] Mg/ha<br><b>NEON allometric AGBD:<\/b> 228.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 231.6 Mg/ha","<b>GEDI AGBD:<\/b> 268.7 Mg/ha<br><b>90% PI:<\/b> [123.4, 469.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 249.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 258.3 Mg/ha","<b>GEDI AGBD:<\/b> 321.5 Mg/ha<br><b>90% PI:<\/b> [159.9, 539] Mg/ha<br><b>NEON allometric AGBD:<\/b> 204 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 199.4 Mg/ha","<b>GEDI AGBD:<\/b> 414.4 Mg/ha<br><b>90% PI:<\/b> [227, 657.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 173.9 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 192.5 Mg/ha","<b>GEDI AGBD:<\/b> 195.7 Mg/ha<br><b>90% PI:<\/b> [75.8, 371.3] Mg/ha<br><b>NEON allometric AGBD:<\/b> 52.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 66.1 Mg/ha","<b>GEDI AGBD:<\/b> 125.5 Mg/ha<br><b>90% PI:<\/b> [35.1, 271.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 70.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 73.4 Mg/ha","<b>GEDI AGBD:<\/b> 73.9 Mg/ha<br><b>90% PI:<\/b> [11, 192.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 87.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 95.6 Mg/ha","<b>GEDI AGBD:<\/b> 145.1 Mg/ha<br><b>90% PI:<\/b> [45.8, 300.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 43.8 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 54.9 Mg/ha","<b>GEDI AGBD:<\/b> 90.3 Mg/ha<br><b>90% PI:<\/b> [17.9, 218.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 71 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 74.8 Mg/ha","<b>GEDI AGBD:<\/b> 185.2 Mg/ha<br><b>90% PI:<\/b> [69.3, 356.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 82.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 114.2 Mg/ha","<b>GEDI AGBD:<\/b> 59.5 Mg/ha<br><b>90% PI:<\/b> [5.9, 168.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 40.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 51.3 Mg/ha","<b>GEDI AGBD:<\/b> 209 Mg/ha<br><b>90% PI:<\/b> [84.2, 389.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 85.9 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 85.9 Mg/ha","<b>GEDI AGBD:<\/b> 79.5 Mg/ha<br><b>90% PI:<\/b> [13.2, 201.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 126.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 144.6 Mg/ha","<b>GEDI AGBD:<\/b> 47.7 Mg/ha<br><b>90% PI:<\/b> [2.6, 148.5] Mg/ha<br><b>NEON allometric AGBD:<\/b> 31 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 43.1 Mg/ha","<b>GEDI AGBD:<\/b> 58 Mg/ha<br><b>90% PI:<\/b> [5.5, 166.4] Mg/ha<br><b>NEON allometric AGBD:<\/b> 45.3 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 53.3 Mg/ha","<b>GEDI AGBD:<\/b> 89.8 Mg/ha<br><b>90% PI:<\/b> [17.6, 217.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 51.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 61.4 Mg/ha","<b>GEDI AGBD:<\/b> 107.7 Mg/ha<br><b>90% PI:<\/b> [26, 245.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 32.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 39.4 Mg/ha","<b>GEDI AGBD:<\/b> 104.3 Mg/ha<br><b>90% PI:<\/b> [24.3, 240] Mg/ha<br><b>NEON allometric AGBD:<\/b> 49.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 59.7 Mg/ha","<b>GEDI AGBD:<\/b> 81.1 Mg/ha<br><b>90% PI:<\/b> [13.9, 204.1] Mg/ha<br><b>NEON allometric AGBD:<\/b> 48 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 65 Mg/ha","<b>GEDI AGBD:<\/b> 71.3 Mg/ha<br><b>90% PI:<\/b> [10, 188.4] Mg/ha<br><b>NEON allometric AGBD:<\/b> 50.1 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 47.5 Mg/ha","<b>GEDI AGBD:<\/b> 171.5 Mg/ha<br><b>90% PI:<\/b> [61.1, 337.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 39.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 46.2 Mg/ha","<b>GEDI AGBD:<\/b> 205.6 Mg/ha<br><b>90% PI:<\/b> [82.1, 385] Mg/ha<br><b>NEON allometric AGBD:<\/b> 145.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 154.1 Mg/ha","<b>GEDI AGBD:<\/b> 289.9 Mg/ha<br><b>90% PI:<\/b> [137.9, 497.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 126.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 138.4 Mg/ha","<b>GEDI AGBD:<\/b> 307.5 Mg/ha<br><b>90% PI:<\/b> [150.1, 520.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 144.3 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 138.7 Mg/ha","<b>GEDI AGBD:<\/b> 112.8 Mg/ha<br><b>90% PI:<\/b> [28.5, 252.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 26.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 32.1 Mg/ha","<b>GEDI AGBD:<\/b> 218.2 Mg/ha<br><b>90% PI:<\/b> [90.1, 402.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 83.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 92.8 Mg/ha","<b>GEDI AGBD:<\/b> 93.6 Mg/ha<br><b>90% PI:<\/b> [19.3, 223.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 6.8 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 6.5 Mg/ha","<b>GEDI AGBD:<\/b> 28 Mg/ha<br><b>90% PI:<\/b> [0, 111.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 5 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 5.5 Mg/ha","<b>GEDI AGBD:<\/b> 46.9 Mg/ha<br><b>90% PI:<\/b> [2.4, 147] Mg/ha<br><b>NEON allometric AGBD:<\/b> 18.9 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 27.3 Mg/ha","<b>GEDI AGBD:<\/b> 226.2 Mg/ha<br><b>90% PI:<\/b> [95.2, 413] Mg/ha<br><b>NEON allometric AGBD:<\/b> 26.8 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 40.5 Mg/ha","<b>GEDI AGBD:<\/b> 14.7 Mg/ha<br><b>90% PI:<\/b> [-9999, 83] Mg/ha<br><b>NEON allometric AGBD:<\/b> 5 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 5 Mg/ha","<b>GEDI AGBD:<\/b> 61.9 Mg/ha<br><b>90% PI:<\/b> [6.7, 172.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 10.1 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 13.9 Mg/ha","<b>GEDI AGBD:<\/b> 59.3 Mg/ha<br><b>90% PI:<\/b> [5.8, 168.4] Mg/ha<br><b>NEON allometric AGBD:<\/b> 27.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 34.2 Mg/ha","<b>GEDI AGBD:<\/b> 57.3 Mg/ha<br><b>90% PI:<\/b> [5.3, 165.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 108.5 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 112.5 Mg/ha","<b>GEDI AGBD:<\/b> 229.2 Mg/ha<br><b>90% PI:<\/b> [97.2, 417] Mg/ha<br><b>NEON allometric AGBD:<\/b> 148.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 176 Mg/ha","<b>GEDI AGBD:<\/b> 161.5 Mg/ha<br><b>90% PI:<\/b> [55.2, 323.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 48.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 70.9 Mg/ha","<b>GEDI AGBD:<\/b> 392.4 Mg/ha<br><b>90% PI:<\/b> [210.8, 629.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 198.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 219.1 Mg/ha","<b>GEDI AGBD:<\/b> 58.9 Mg/ha<br><b>90% PI:<\/b> [5.7, 167.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 47.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 58.9 Mg/ha"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[38.90150031358519,38.90182328191178,38.90214453600071,38.90246589470748,38.90278774221822,38.90311012484005,38.90343254326838,38.90375366135391,38.90407744253041,38.90439965958366,38.90472245210199,38.90504534581095,38.89412075797376,38.89443956087273,38.89476017353667,38.89507960251593,38.89539911522166,38.89572098736221,38.89604108439814,38.89636130405046,38.89668218905046,38.89700238714957,38.89732197304668,38.89764246535228,38.89796304598258,38.89828223456914,38.89860593284138,38.89892937292514,38.89925314719193,38.89957527205147,38.89989779860375,38.90021759511581,38.9005387492471,38.90086089451988,38.90150445451683,38.90182655957755,38.90214513513787,38.90278648816717,38.90311210734884,38.90472380636795],[-78.19758063853011,-78.19706619449332,-78.19655387161222,-78.19604142098267,-78.19552836798681,-78.19501465477538,-78.19450089892086,-78.19398875160371,-78.19347331447307,-78.19295981173823,-78.1924455988063,-78.19193126217631,-78.19789642416809,-78.19738706722612,-78.19687569726447,-78.19636553755488,-78.19585523090412,-78.19534233472002,-78.19483129912804,-78.19432008877079,-78.19380812490705,-78.19329686579994,-78.19278623628816,-78.19227460819791,-78.19176286616609,-78.19125258575571,-78.1907374293427,-78.19022254577902,-78.18970730367309,-78.18919383782574,-78.18867994565969,-78.18816899117708,-78.18765658221285,-78.18714311256987,-78.18611696836913,-78.18560355223528,-78.1850939288889,-78.18407017621321,-78.18355299533842,-78.18098471149129],4,null,"GEDI − NEON Bias",{"interactive":true,"className":"","stroke":false,"color":"#03F","weight":5,"opacity":0.5,"fill":true,"fillColor":["#219A51","transparent","transparent","#C0E294","transparent","transparent","transparent","#86C763","#E9F2DC","transparent","#BFE293","transparent","#C0E294","transparent","#FCEFD1","#C3E39A","#C8E5A2","#A4D86A","#5DB15A","#85C763","#ACDB74","#BDE18F","transparent","#7BC160","transparent","transparent","#45A656","transparent","#44A655","#BBE08B","#B4DE80","transparent","#CCE7A9","#8BCA64","#AFDC78","#FDEDCA","#51AC58","transparent","transparent","#CAE6A5"],"fillOpacity":0.85},null,null,["<b>Bias (GEDI − NEON):<\/b> 98.5 Mg/ha<br><b>GEDI AGBD:<\/b> 252.6 Mg/ha<br><b>NEON AGBD:<\/b> 154.1 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 178.3 Mg/ha<br><b>GEDI AGBD:<\/b> 194 Mg/ha<br><b>NEON AGBD:<\/b> 15.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 182.5 Mg/ha<br><b>GEDI AGBD:<\/b> 410.9 Mg/ha<br><b>NEON AGBD:<\/b> 228.4 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 19.3 Mg/ha<br><b>GEDI AGBD:<\/b> 268.7 Mg/ha<br><b>NEON AGBD:<\/b> 249.4 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 117.5 Mg/ha<br><b>GEDI AGBD:<\/b> 321.5 Mg/ha<br><b>NEON AGBD:<\/b> 204 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 240.5 Mg/ha<br><b>GEDI AGBD:<\/b> 414.4 Mg/ha<br><b>NEON AGBD:<\/b> 173.9 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 143.1 Mg/ha<br><b>GEDI AGBD:<\/b> 195.7 Mg/ha<br><b>NEON AGBD:<\/b> 52.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 54.9 Mg/ha<br><b>GEDI AGBD:<\/b> 125.5 Mg/ha<br><b>NEON AGBD:<\/b> 70.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> -13.2 Mg/ha<br><b>GEDI AGBD:<\/b> 73.9 Mg/ha<br><b>NEON AGBD:<\/b> 87.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 101.2 Mg/ha<br><b>GEDI AGBD:<\/b> 145.1 Mg/ha<br><b>NEON AGBD:<\/b> 43.8 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 19.4 Mg/ha<br><b>GEDI AGBD:<\/b> 90.3 Mg/ha<br><b>NEON AGBD:<\/b> 71 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 102.5 Mg/ha<br><b>GEDI AGBD:<\/b> 185.2 Mg/ha<br><b>NEON AGBD:<\/b> 82.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 19.3 Mg/ha<br><b>GEDI AGBD:<\/b> 59.5 Mg/ha<br><b>NEON AGBD:<\/b> 40.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 123.1 Mg/ha<br><b>GEDI AGBD:<\/b> 209 Mg/ha<br><b>NEON AGBD:<\/b> 85.9 Mg/ha","<b>Bias (GEDI − NEON):<\/b> -47.1 Mg/ha<br><b>GEDI AGBD:<\/b> 79.5 Mg/ha<br><b>NEON AGBD:<\/b> 126.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 16.7 Mg/ha<br><b>GEDI AGBD:<\/b> 47.7 Mg/ha<br><b>NEON AGBD:<\/b> 31 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 12.7 Mg/ha<br><b>GEDI AGBD:<\/b> 58 Mg/ha<br><b>NEON AGBD:<\/b> 45.3 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 38.6 Mg/ha<br><b>GEDI AGBD:<\/b> 89.8 Mg/ha<br><b>NEON AGBD:<\/b> 51.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 75.5 Mg/ha<br><b>GEDI AGBD:<\/b> 107.7 Mg/ha<br><b>NEON AGBD:<\/b> 32.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 55.1 Mg/ha<br><b>GEDI AGBD:<\/b> 104.3 Mg/ha<br><b>NEON AGBD:<\/b> 49.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 33.1 Mg/ha<br><b>GEDI AGBD:<\/b> 81.1 Mg/ha<br><b>NEON AGBD:<\/b> 48 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 21.2 Mg/ha<br><b>GEDI AGBD:<\/b> 71.3 Mg/ha<br><b>NEON AGBD:<\/b> 50.1 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 132.3 Mg/ha<br><b>GEDI AGBD:<\/b> 171.5 Mg/ha<br><b>NEON AGBD:<\/b> 39.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 60.5 Mg/ha<br><b>GEDI AGBD:<\/b> 205.6 Mg/ha<br><b>NEON AGBD:<\/b> 145.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 163.3 Mg/ha<br><b>GEDI AGBD:<\/b> 289.9 Mg/ha<br><b>NEON AGBD:<\/b> 126.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 163.2 Mg/ha<br><b>GEDI AGBD:<\/b> 307.5 Mg/ha<br><b>NEON AGBD:<\/b> 144.3 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 86.2 Mg/ha<br><b>GEDI AGBD:<\/b> 112.8 Mg/ha<br><b>NEON AGBD:<\/b> 26.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 134.6 Mg/ha<br><b>GEDI AGBD:<\/b> 218.2 Mg/ha<br><b>NEON AGBD:<\/b> 83.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 86.8 Mg/ha<br><b>GEDI AGBD:<\/b> 93.6 Mg/ha<br><b>NEON AGBD:<\/b> 6.8 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 23 Mg/ha<br><b>GEDI AGBD:<\/b> 28 Mg/ha<br><b>NEON AGBD:<\/b> 5 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 27.9 Mg/ha<br><b>GEDI AGBD:<\/b> 46.9 Mg/ha<br><b>NEON AGBD:<\/b> 18.9 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 199.4 Mg/ha<br><b>GEDI AGBD:<\/b> 226.2 Mg/ha<br><b>NEON AGBD:<\/b> 26.8 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 9.7 Mg/ha<br><b>GEDI AGBD:<\/b> 14.7 Mg/ha<br><b>NEON AGBD:<\/b> 5 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 51.8 Mg/ha<br><b>GEDI AGBD:<\/b> 61.9 Mg/ha<br><b>NEON AGBD:<\/b> 10.1 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 31.6 Mg/ha<br><b>GEDI AGBD:<\/b> 59.3 Mg/ha<br><b>NEON AGBD:<\/b> 27.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> -51.1 Mg/ha<br><b>GEDI AGBD:<\/b> 57.3 Mg/ha<br><b>NEON AGBD:<\/b> 108.5 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 80.9 Mg/ha<br><b>GEDI AGBD:<\/b> 229.2 Mg/ha<br><b>NEON AGBD:<\/b> 148.4 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 112.9 Mg/ha<br><b>GEDI AGBD:<\/b> 161.5 Mg/ha<br><b>NEON AGBD:<\/b> 48.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 194.2 Mg/ha<br><b>GEDI AGBD:<\/b> 392.4 Mg/ha<br><b>NEON AGBD:<\/b> 198.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 11.5 Mg/ha<br><b>GEDI AGBD:<\/b> 58.9 Mg/ha<br><b>NEON AGBD:<\/b> 47.4 Mg/ha"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLayersControl","args":[["Satellite","OpenStreetMap"],["GEDI L4A AGBD","GEDI − NEON Bias"],{"collapsed":false,"autoZIndex":true,"position":"topright"}]},{"method":"addLegend","args":[{"colors":["transparent , #440154 8.8382537660643%, #46327E 21.3466424872046%, #365C8D 33.8550312083449%, #277F8E 46.3634199294852%, #1FA187 58.8718086506255%, #4AC16D 71.3801973717659%, #9FDA3A 83.8885860929062%, #FDE725 96.3969748140465%, transparent "],"labels":["50","100","150","200","250","300","350","400"],"na_color":null,"na_label":"NA","opacity":1,"position":"bottomright","type":"numeric","title":"AGBD (Mg/ha)","extra":{"p_1":0.08838253766064301,"p_n":0.9639697481404649},"layerId":null,"className":"info legend","group":"GEDI L4A AGBD"}]},{"method":"addLegend","args":[{"colors":["#D73027 , #D73027 0%, #FAC075 20%, #FCEECC 40%, #D9EBBF 60%, #8FCC65 80%, #1A9850 100%, #1A9850 "],"labels":["-150","-100","-50","0","50","100"],"na_color":null,"na_label":"NA","opacity":1,"position":"bottomleft","type":"numeric","title":"Bias: GEDI−NEON (Mg/ha)","extra":{"p_1":0,"p_n":1},"layerId":null,"className":"info legend","group":"GEDI − NEON Bias"}]},{"method":"hideGroup","args":["GEDI − NEON Bias"]}],"limits":{"lat":[38.89412075797376,38.90504534581095],"lng":[-78.19789642416809,-78.18098471149129]},"setView":[[38.9,-78.15000000000001],13,[]]},"evals":[],"jsHooks":[]}</script>
+<div class="leaflet html-widget html-fill-item" id="htmlwidget-eea12edbf8b170c6b626" style="width:100%;height:464px;"></div>
+<script type="application/json" data-for="htmlwidget-eea12edbf8b170c6b626">{"x":{"options":{"crs":{"crsClass":"L.CRS.EPSG3857","code":null,"proj4def":null,"projectedBounds":null,"options":{}}},"calls":[{"method":"addProviderTiles","args":["Esri.WorldImagery",null,"Satellite",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addProviderTiles","args":["OpenStreetMap",null,"OpenStreetMap",{"errorTileUrl":"","noWrap":false,"detectRetina":false}]},{"method":"addCircleMarkers","args":[[38.90150031358519,38.90182328191178,38.90214453600071,38.90246589470748,38.90278774221822,38.90311012484005,38.90343254326838,38.90375366135391,38.90407744253041,38.90439965958366,38.90472245210199,38.90504534581095,38.89412075797376,38.89443956087273,38.89476017353667,38.89507960251593,38.89539911522166,38.89572098736221,38.89604108439814,38.89636130405046,38.89668218905046,38.89700238714957,38.89732197304668,38.89764246535228,38.89796304598258,38.89828223456914,38.89860593284138,38.89892937292514,38.89925314719193,38.89957527205147,38.89989779860375,38.90021759511581,38.9005387492471,38.90086089451988,38.90150445451683,38.90182655957755,38.90214513513787,38.90278648816717,38.90311210734884,38.90472380636795],[-78.19758063853011,-78.19706619449332,-78.19655387161222,-78.19604142098267,-78.19552836798681,-78.19501465477538,-78.19450089892086,-78.19398875160371,-78.19347331447307,-78.19295981173823,-78.1924455988063,-78.19193126217631,-78.19789642416809,-78.19738706722612,-78.19687569726447,-78.19636553755488,-78.19585523090412,-78.19534233472002,-78.19483129912804,-78.19432008877079,-78.19380812490705,-78.19329686579994,-78.19278623628816,-78.19227460819791,-78.19176286616609,-78.19125258575571,-78.1907374293427,-78.19022254577902,-78.18970730367309,-78.18919383782574,-78.18867994565969,-78.18816899117708,-78.18765658221285,-78.18714311256987,-78.18611696836913,-78.18560355223528,-78.1850939288889,-78.18407017621321,-78.18355299533842,-78.18098471149129],4,null,"GEDI L4A AGBD",{"interactive":true,"className":"","stroke":false,"color":"#03F","weight":5,"opacity":0.5,"fill":true,"fillColor":["#20A386","#297B8E","transparent","#27AD81","#6CCD5A","transparent","#287C8E","#3F4889","#481A6C","#38588C","#482979","#2B748E","#460B5E","#25858E","#481F70","transparent","#460A5D","#482979","#443983","#453681","#482172","#48186A","#2F6C8E","#26828E","#3DBC74","#55C667","#433E85","#228C8D","#472D7B","transparent","transparent","#21918C","transparent","#470E61","#460B5E","#46095C","#20938C","#32648E","#F0E51C","#460B5E"],"fillOpacity":0.85},null,null,["<b>GEDI AGBD:<\/b> 252.6 Mg/ha<br><b>90% PI:<\/b> [112.6, 448.5] Mg/ha<br><b>NEON allometric AGBD:<\/b> 154.1 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 134.8 Mg/ha","<b>GEDI AGBD:<\/b> 194 Mg/ha<br><b>90% PI:<\/b> [74.8, 369] Mg/ha<br><b>NEON allometric AGBD:<\/b> 15.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 34.8 Mg/ha","<b>GEDI AGBD:<\/b> 410.9 Mg/ha<br><b>90% PI:<\/b> [224.5, 653.1] Mg/ha<br><b>NEON allometric AGBD:<\/b> 228.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 231.6 Mg/ha","<b>GEDI AGBD:<\/b> 268.7 Mg/ha<br><b>90% PI:<\/b> [123.4, 469.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 249.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 258.3 Mg/ha","<b>GEDI AGBD:<\/b> 321.5 Mg/ha<br><b>90% PI:<\/b> [159.9, 539] Mg/ha<br><b>NEON allometric AGBD:<\/b> 204 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 199.4 Mg/ha","<b>GEDI AGBD:<\/b> 414.4 Mg/ha<br><b>90% PI:<\/b> [227, 657.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 173.9 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 192.5 Mg/ha","<b>GEDI AGBD:<\/b> 195.7 Mg/ha<br><b>90% PI:<\/b> [75.8, 371.3] Mg/ha<br><b>NEON allometric AGBD:<\/b> 52.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 66.1 Mg/ha","<b>GEDI AGBD:<\/b> 125.5 Mg/ha<br><b>90% PI:<\/b> [35.1, 271.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 70.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 73.4 Mg/ha","<b>GEDI AGBD:<\/b> 73.9 Mg/ha<br><b>90% PI:<\/b> [11, 192.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 87.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 95.6 Mg/ha","<b>GEDI AGBD:<\/b> 145.1 Mg/ha<br><b>90% PI:<\/b> [45.8, 300.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 43.8 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 54.9 Mg/ha","<b>GEDI AGBD:<\/b> 90.3 Mg/ha<br><b>90% PI:<\/b> [17.9, 218.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 71 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 74.8 Mg/ha","<b>GEDI AGBD:<\/b> 185.2 Mg/ha<br><b>90% PI:<\/b> [69.3, 356.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 82.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 114.2 Mg/ha","<b>GEDI AGBD:<\/b> 59.5 Mg/ha<br><b>90% PI:<\/b> [5.9, 168.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 40.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 51.3 Mg/ha","<b>GEDI AGBD:<\/b> 209 Mg/ha<br><b>90% PI:<\/b> [84.2, 389.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 85.9 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 85.9 Mg/ha","<b>GEDI AGBD:<\/b> 79.5 Mg/ha<br><b>90% PI:<\/b> [13.2, 201.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 126.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 144.6 Mg/ha","<b>GEDI AGBD:<\/b> 47.7 Mg/ha<br><b>90% PI:<\/b> [2.6, 148.5] Mg/ha<br><b>NEON allometric AGBD:<\/b> 31 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 43.1 Mg/ha","<b>GEDI AGBD:<\/b> 58 Mg/ha<br><b>90% PI:<\/b> [5.5, 166.4] Mg/ha<br><b>NEON allometric AGBD:<\/b> 45.3 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 53.3 Mg/ha","<b>GEDI AGBD:<\/b> 89.8 Mg/ha<br><b>90% PI:<\/b> [17.6, 217.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 51.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 61.4 Mg/ha","<b>GEDI AGBD:<\/b> 107.7 Mg/ha<br><b>90% PI:<\/b> [26, 245.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 32.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 39.4 Mg/ha","<b>GEDI AGBD:<\/b> 104.3 Mg/ha<br><b>90% PI:<\/b> [24.3, 240] Mg/ha<br><b>NEON allometric AGBD:<\/b> 49.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 59.7 Mg/ha","<b>GEDI AGBD:<\/b> 81.1 Mg/ha<br><b>90% PI:<\/b> [13.9, 204.1] Mg/ha<br><b>NEON allometric AGBD:<\/b> 48 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 65 Mg/ha","<b>GEDI AGBD:<\/b> 71.3 Mg/ha<br><b>90% PI:<\/b> [10, 188.4] Mg/ha<br><b>NEON allometric AGBD:<\/b> 50.1 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 47.5 Mg/ha","<b>GEDI AGBD:<\/b> 171.5 Mg/ha<br><b>90% PI:<\/b> [61.1, 337.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 39.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 46.2 Mg/ha","<b>GEDI AGBD:<\/b> 205.6 Mg/ha<br><b>90% PI:<\/b> [82.1, 385] Mg/ha<br><b>NEON allometric AGBD:<\/b> 145.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 154.1 Mg/ha","<b>GEDI AGBD:<\/b> 289.9 Mg/ha<br><b>90% PI:<\/b> [137.9, 497.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 126.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 138.4 Mg/ha","<b>GEDI AGBD:<\/b> 307.5 Mg/ha<br><b>90% PI:<\/b> [150.1, 520.7] Mg/ha<br><b>NEON allometric AGBD:<\/b> 144.3 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 138.7 Mg/ha","<b>GEDI AGBD:<\/b> 112.8 Mg/ha<br><b>90% PI:<\/b> [28.5, 252.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 26.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 32.1 Mg/ha","<b>GEDI AGBD:<\/b> 218.2 Mg/ha<br><b>90% PI:<\/b> [90.1, 402.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 83.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 92.8 Mg/ha","<b>GEDI AGBD:<\/b> 93.6 Mg/ha<br><b>90% PI:<\/b> [19.3, 223.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 6.8 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 6.5 Mg/ha","<b>GEDI AGBD:<\/b> 28 Mg/ha<br><b>90% PI:<\/b> [0, 111.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 5 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 5.5 Mg/ha","<b>GEDI AGBD:<\/b> 46.9 Mg/ha<br><b>90% PI:<\/b> [2.4, 147] Mg/ha<br><b>NEON allometric AGBD:<\/b> 18.9 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 27.3 Mg/ha","<b>GEDI AGBD:<\/b> 226.2 Mg/ha<br><b>90% PI:<\/b> [95.2, 413] Mg/ha<br><b>NEON allometric AGBD:<\/b> 26.8 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 40.5 Mg/ha","<b>GEDI AGBD:<\/b> 14.7 Mg/ha<br><b>90% PI:<\/b> [-9999, 83] Mg/ha<br><b>NEON allometric AGBD:<\/b> 5 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 5 Mg/ha","<b>GEDI AGBD:<\/b> 61.9 Mg/ha<br><b>90% PI:<\/b> [6.7, 172.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 10.1 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 13.9 Mg/ha","<b>GEDI AGBD:<\/b> 59.3 Mg/ha<br><b>90% PI:<\/b> [5.8, 168.4] Mg/ha<br><b>NEON allometric AGBD:<\/b> 27.7 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 34.2 Mg/ha","<b>GEDI AGBD:<\/b> 57.3 Mg/ha<br><b>90% PI:<\/b> [5.3, 165.2] Mg/ha<br><b>NEON allometric AGBD:<\/b> 108.5 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 112.5 Mg/ha","<b>GEDI AGBD:<\/b> 229.2 Mg/ha<br><b>90% PI:<\/b> [97.2, 417] Mg/ha<br><b>NEON allometric AGBD:<\/b> 148.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 176 Mg/ha","<b>GEDI AGBD:<\/b> 161.5 Mg/ha<br><b>90% PI:<\/b> [55.2, 323.6] Mg/ha<br><b>NEON allometric AGBD:<\/b> 48.6 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 70.9 Mg/ha","<b>GEDI AGBD:<\/b> 392.4 Mg/ha<br><b>90% PI:<\/b> [210.8, 629.8] Mg/ha<br><b>NEON allometric AGBD:<\/b> 198.2 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 219.1 Mg/ha","<b>GEDI AGBD:<\/b> 58.9 Mg/ha<br><b>90% PI:<\/b> [5.7, 167.9] Mg/ha<br><b>NEON allometric AGBD:<\/b> 47.4 Mg/ha<br><b>3DEP allometric AGBD:<\/b> 58.9 Mg/ha"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addCircleMarkers","args":[[38.90150031358519,38.90182328191178,38.90214453600071,38.90246589470748,38.90278774221822,38.90311012484005,38.90343254326838,38.90375366135391,38.90407744253041,38.90439965958366,38.90472245210199,38.90504534581095,38.89412075797376,38.89443956087273,38.89476017353667,38.89507960251593,38.89539911522166,38.89572098736221,38.89604108439814,38.89636130405046,38.89668218905046,38.89700238714957,38.89732197304668,38.89764246535228,38.89796304598258,38.89828223456914,38.89860593284138,38.89892937292514,38.89925314719193,38.89957527205147,38.89989779860375,38.90021759511581,38.9005387492471,38.90086089451988,38.90150445451683,38.90182655957755,38.90214513513787,38.90278648816717,38.90311210734884,38.90472380636795],[-78.19758063853011,-78.19706619449332,-78.19655387161222,-78.19604142098267,-78.19552836798681,-78.19501465477538,-78.19450089892086,-78.19398875160371,-78.19347331447307,-78.19295981173823,-78.1924455988063,-78.19193126217631,-78.19789642416809,-78.19738706722612,-78.19687569726447,-78.19636553755488,-78.19585523090412,-78.19534233472002,-78.19483129912804,-78.19432008877079,-78.19380812490705,-78.19329686579994,-78.19278623628816,-78.19227460819791,-78.19176286616609,-78.19125258575571,-78.1907374293427,-78.19022254577902,-78.18970730367309,-78.18919383782574,-78.18867994565969,-78.18816899117708,-78.18765658221285,-78.18714311256987,-78.18611696836913,-78.18560355223528,-78.1850939288889,-78.18407017621321,-78.18355299533842,-78.18098471149129],4,null,"GEDI − NEON Bias",{"interactive":true,"className":"","stroke":false,"color":"#03F","weight":5,"opacity":0.5,"fill":true,"fillColor":["#219A51","transparent","transparent","#C0E294","transparent","transparent","transparent","#86C763","#E9F2DC","transparent","#BFE293","transparent","#C0E294","transparent","#FCEFD1","#C3E39A","#C8E5A2","#A4D86A","#5DB15A","#85C763","#ACDB74","#BDE18F","transparent","#7BC160","transparent","transparent","#45A656","transparent","#44A655","#BBE08B","#B4DE80","transparent","#CCE7A9","#8BCA64","#AFDC78","#FDEDCA","#51AC58","transparent","transparent","#CAE6A5"],"fillOpacity":0.85},null,null,["<b>Bias (GEDI − NEON):<\/b> 98.5 Mg/ha<br><b>GEDI AGBD:<\/b> 252.6 Mg/ha<br><b>NEON AGBD:<\/b> 154.1 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 178.3 Mg/ha<br><b>GEDI AGBD:<\/b> 194 Mg/ha<br><b>NEON AGBD:<\/b> 15.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 182.5 Mg/ha<br><b>GEDI AGBD:<\/b> 410.9 Mg/ha<br><b>NEON AGBD:<\/b> 228.4 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 19.3 Mg/ha<br><b>GEDI AGBD:<\/b> 268.7 Mg/ha<br><b>NEON AGBD:<\/b> 249.4 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 117.5 Mg/ha<br><b>GEDI AGBD:<\/b> 321.5 Mg/ha<br><b>NEON AGBD:<\/b> 204 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 240.5 Mg/ha<br><b>GEDI AGBD:<\/b> 414.4 Mg/ha<br><b>NEON AGBD:<\/b> 173.9 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 143.1 Mg/ha<br><b>GEDI AGBD:<\/b> 195.7 Mg/ha<br><b>NEON AGBD:<\/b> 52.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 54.9 Mg/ha<br><b>GEDI AGBD:<\/b> 125.5 Mg/ha<br><b>NEON AGBD:<\/b> 70.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> -13.2 Mg/ha<br><b>GEDI AGBD:<\/b> 73.9 Mg/ha<br><b>NEON AGBD:<\/b> 87.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 101.2 Mg/ha<br><b>GEDI AGBD:<\/b> 145.1 Mg/ha<br><b>NEON AGBD:<\/b> 43.8 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 19.4 Mg/ha<br><b>GEDI AGBD:<\/b> 90.3 Mg/ha<br><b>NEON AGBD:<\/b> 71 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 102.5 Mg/ha<br><b>GEDI AGBD:<\/b> 185.2 Mg/ha<br><b>NEON AGBD:<\/b> 82.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 19.3 Mg/ha<br><b>GEDI AGBD:<\/b> 59.5 Mg/ha<br><b>NEON AGBD:<\/b> 40.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 123.1 Mg/ha<br><b>GEDI AGBD:<\/b> 209 Mg/ha<br><b>NEON AGBD:<\/b> 85.9 Mg/ha","<b>Bias (GEDI − NEON):<\/b> -47.1 Mg/ha<br><b>GEDI AGBD:<\/b> 79.5 Mg/ha<br><b>NEON AGBD:<\/b> 126.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 16.7 Mg/ha<br><b>GEDI AGBD:<\/b> 47.7 Mg/ha<br><b>NEON AGBD:<\/b> 31 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 12.7 Mg/ha<br><b>GEDI AGBD:<\/b> 58 Mg/ha<br><b>NEON AGBD:<\/b> 45.3 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 38.6 Mg/ha<br><b>GEDI AGBD:<\/b> 89.8 Mg/ha<br><b>NEON AGBD:<\/b> 51.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 75.5 Mg/ha<br><b>GEDI AGBD:<\/b> 107.7 Mg/ha<br><b>NEON AGBD:<\/b> 32.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 55.1 Mg/ha<br><b>GEDI AGBD:<\/b> 104.3 Mg/ha<br><b>NEON AGBD:<\/b> 49.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 33.1 Mg/ha<br><b>GEDI AGBD:<\/b> 81.1 Mg/ha<br><b>NEON AGBD:<\/b> 48 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 21.2 Mg/ha<br><b>GEDI AGBD:<\/b> 71.3 Mg/ha<br><b>NEON AGBD:<\/b> 50.1 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 132.3 Mg/ha<br><b>GEDI AGBD:<\/b> 171.5 Mg/ha<br><b>NEON AGBD:<\/b> 39.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 60.5 Mg/ha<br><b>GEDI AGBD:<\/b> 205.6 Mg/ha<br><b>NEON AGBD:<\/b> 145.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 163.3 Mg/ha<br><b>GEDI AGBD:<\/b> 289.9 Mg/ha<br><b>NEON AGBD:<\/b> 126.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 163.2 Mg/ha<br><b>GEDI AGBD:<\/b> 307.5 Mg/ha<br><b>NEON AGBD:<\/b> 144.3 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 86.2 Mg/ha<br><b>GEDI AGBD:<\/b> 112.8 Mg/ha<br><b>NEON AGBD:<\/b> 26.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 134.6 Mg/ha<br><b>GEDI AGBD:<\/b> 218.2 Mg/ha<br><b>NEON AGBD:<\/b> 83.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 86.8 Mg/ha<br><b>GEDI AGBD:<\/b> 93.6 Mg/ha<br><b>NEON AGBD:<\/b> 6.8 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 23 Mg/ha<br><b>GEDI AGBD:<\/b> 28 Mg/ha<br><b>NEON AGBD:<\/b> 5 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 27.9 Mg/ha<br><b>GEDI AGBD:<\/b> 46.9 Mg/ha<br><b>NEON AGBD:<\/b> 18.9 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 199.4 Mg/ha<br><b>GEDI AGBD:<\/b> 226.2 Mg/ha<br><b>NEON AGBD:<\/b> 26.8 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 9.7 Mg/ha<br><b>GEDI AGBD:<\/b> 14.7 Mg/ha<br><b>NEON AGBD:<\/b> 5 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 51.8 Mg/ha<br><b>GEDI AGBD:<\/b> 61.9 Mg/ha<br><b>NEON AGBD:<\/b> 10.1 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 31.6 Mg/ha<br><b>GEDI AGBD:<\/b> 59.3 Mg/ha<br><b>NEON AGBD:<\/b> 27.7 Mg/ha","<b>Bias (GEDI − NEON):<\/b> -51.1 Mg/ha<br><b>GEDI AGBD:<\/b> 57.3 Mg/ha<br><b>NEON AGBD:<\/b> 108.5 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 80.9 Mg/ha<br><b>GEDI AGBD:<\/b> 229.2 Mg/ha<br><b>NEON AGBD:<\/b> 148.4 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 112.9 Mg/ha<br><b>GEDI AGBD:<\/b> 161.5 Mg/ha<br><b>NEON AGBD:<\/b> 48.6 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 194.2 Mg/ha<br><b>GEDI AGBD:<\/b> 392.4 Mg/ha<br><b>NEON AGBD:<\/b> 198.2 Mg/ha","<b>Bias (GEDI − NEON):<\/b> 11.5 Mg/ha<br><b>GEDI AGBD:<\/b> 58.9 Mg/ha<br><b>NEON AGBD:<\/b> 47.4 Mg/ha"],null,null,{"interactive":false,"permanent":false,"direction":"auto","opacity":1,"offset":[0,0],"textsize":"10px","textOnly":false,"className":"","sticky":true},null]},{"method":"addLayersControl","args":[["Satellite","OpenStreetMap"],["GEDI L4A AGBD","GEDI − NEON Bias"],{"collapsed":false,"autoZIndex":true,"position":"topright"}]},{"method":"addLegend","args":[{"colors":["transparent , #440154 8.8382537660643%, #46327E 21.3466424872046%, #365C8D 33.8550312083449%, #277F8E 46.3634199294852%, #1FA187 58.8718086506255%, #4AC16D 71.3801973717659%, #9FDA3A 83.8885860929062%, #FDE725 96.3969748140465%, transparent "],"labels":["50","100","150","200","250","300","350","400"],"na_color":null,"na_label":"NA","opacity":1,"position":"bottomright","type":"numeric","title":"AGBD (Mg/ha)","extra":{"p_1":0.08838253766064301,"p_n":0.9639697481404649},"layerId":null,"className":"info legend","group":"GEDI L4A AGBD"}]},{"method":"addLegend","args":[{"colors":["#D73027 , #D73027 0%, #FAC075 20%, #FCEECC 40%, #D9EBBF 60%, #8FCC65 80%, #1A9850 100%, #1A9850 "],"labels":["-150","-100","-50","0","50","100"],"na_color":null,"na_label":"NA","opacity":1,"position":"bottomleft","type":"numeric","title":"Bias: GEDI−NEON (Mg/ha)","extra":{"p_1":0,"p_n":1},"layerId":null,"className":"info legend","group":"GEDI − NEON Bias"}]},{"method":"hideGroup","args":["GEDI − NEON Bias"]}],"limits":{"lat":[38.89412075797376,38.90504534581095],"lng":[-78.19789642416809,-78.18098471149129]},"setView":[[38.9,-78.15000000000001],13,[]]},"evals":[],"jsHooks":[]}</script>
 </div>
 </div>
 <blockquote class="blockquote">
@@ -1061,256 +893,380 @@ and will be treated as NA</code></pre>
 })();
 </script>
 <script id="quarto-html-after-body" type="application/javascript">
-  window.document.addEventListener("DOMContentLoaded", function (event) {
-    // Ensure there is a toggle, if there isn't float one in the top right
-    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
-      const a = window.document.createElement('a');
-      a.classList.add('top-right');
-      a.classList.add('quarto-color-scheme-toggle');
-      a.href = "";
-      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
-      const i = window.document.createElement("i");
-      i.classList.add('bi');
-      a.appendChild(i);
-      window.document.body.appendChild(a);
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
     }
-    setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
-    const isCodeAnnotation = (el) => {
-      for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
-          return true;
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
         }
       }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
       return false;
     }
-    const onCopySuccess = function(e) {
-      // button target
-      const button = e.trigger;
-      // don't keep focus
-      button.blur();
-      // flash "checked"
-      button.classList.add('code-copy-button-checked');
-      var currentTitle = button.getAttribute("title");
-      button.setAttribute("title", "Copied!");
-      let tooltip;
-      if (window.bootstrap) {
-        button.setAttribute("data-bs-toggle", "tooltip");
-        button.setAttribute("data-bs-placement", "left");
-        button.setAttribute("data-bs-title", "Copied!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
-            customClass: "code-copy-button-tooltip",
-            offset: [0, -8]});
-        tooltip.show();    
-      }
-      setTimeout(function() {
-        if (tooltip) {
-          tooltip.hide();
-          button.removeAttribute("data-bs-title");
-          button.removeAttribute("data-bs-toggle");
-          button.removeAttribute("data-bs-placement");
-        }
-        button.setAttribute("title", currentTitle);
-        button.classList.remove('code-copy-button-checked');
-      }, 1000);
-      // clear code selection
-      e.clearSelection();
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
     }
-    const getTextToCopy = function(trigger) {
-      const outerScaffold = trigger.parentElement.cloneNode(true);
-      const codeEl = outerScaffold.querySelector('code');
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-    }
-    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-      text: getTextToCopy
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
     });
-    clipboard.on('success', onCopySuccess);
-    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-        text: getTextToCopy,
-        container: window.document.getElementById('quarto-embedded-source-code-modal')
-      });
-      clipboardModal.on('success', onCopySuccess);
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/programmer112321\.github\.io\/dingjin\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
     }
-      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-      var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/programmer112321\.github\.io\/dingjin\/");
-      var isInternal = (href) => {
-          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
-      }
-      // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-      for (var i=0; i<links.length; i++) {
-        const link = links[i];
-        if (!isInternal(link.href)) {
-          // undo the damage that might have been done by quarto-nav.js in the case of
-          // links that we want to consider external
-          if (link.dataset.originalHref !== undefined) {
-            link.href = link.dataset.originalHref;
-          }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
         }
       }
-    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-      const config = {
-        allowHTML: true,
-        maxWidth: 500,
-        delay: 100,
-        arrow: false,
-        appendTo: function(el) {
-            return el.parentElement;
-        },
-        interactive: true,
-        interactiveBorder: 10,
-        theme: 'quarto',
-        placement: 'bottom-start',
-      };
-      if (contentFn) {
-        config.content = contentFn;
-      }
-      if (onTriggerFn) {
-        config.onTrigger = onTriggerFn;
-      }
-      if (onUntriggerFn) {
-        config.onUntrigger = onUntriggerFn;
-      }
-      window.tippy(el, config); 
     }
-    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-    for (var i=0; i<noterefs.length; i++) {
-      const ref = noterefs[i];
-      tippyHover(ref, function() {
-        // use id or data attribute instead here
-        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-        try { href = new URL(href).hash; } catch {}
-        const id = href.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note) {
-          return note.innerHTML;
-        } else {
-          return "";
-        }
-      });
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
     }
-    const xrefs = window.document.querySelectorAll('a.quarto-xref');
-    const processXRef = (id, note) => {
-      // Strip column container classes
-      const stripColumnClz = (el) => {
-        el.classList.remove("page-full", "page-columns");
-        if (el.children) {
-          for (const child of el.children) {
-            stripColumnClz(child);
-          }
-        }
-      }
-      stripColumnClz(note)
-      if (id === null || id.startsWith('sec-')) {
-        // Special case sections, only their first couple elements
-        const container = document.createElement("div");
-        if (note.children && note.children.length > 2) {
-          container.appendChild(note.children[0].cloneNode(true));
-          for (let i = 1; i < note.children.length; i++) {
-            const child = note.children[i];
-            if (child.tagName === "P" && child.innerText === "") {
-              continue;
-            } else {
-              container.appendChild(child.cloneNode(true));
-              break;
-            }
-          }
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(container);
-          }
-          return container.innerHTML
-        } else {
-          if (window.Quarto?.typesetMath) {
-            window.Quarto.typesetMath(note);
-          }
-          return note.innerHTML;
-        }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
       } else {
-        // Remove any anchor links if they are present
-        const anchorLink = note.querySelector('a.anchorjs-link');
-        if (anchorLink) {
-          anchorLink.remove();
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
         }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        if (note.classList.contains("callout")) {
-          return note.outerHTML;
-        } else {
-          return note.innerHTML;
-        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
       }
     }
-    for (var i=0; i<xrefs.length; i++) {
-      const xref = xrefs[i];
-      tippyHover(xref, undefined, function(instance) {
-        instance.disable();
-        let url = xref.getAttribute('href');
-        let hash = undefined; 
-        if (url.startsWith('#')) {
-          hash = url;
-        } else {
-          try { hash = new URL(url).hash; } catch {}
-        }
-        if (hash) {
-          const id = hash.replace(/^#\/?/, "");
-          const note = window.document.getElementById(id);
-          if (note !== null) {
-            try {
-              const html = processXRef(id, note.cloneNode(true));
-              instance.setContent(html);
-            } finally {
-              instance.enable();
-              instance.show();
-            }
-          } else {
-            // See if we can fetch this
-            fetch(url.split('#')[0])
-            .then(res => res.text())
-            .then(html => {
-              const parser = new DOMParser();
-              const htmlDoc = parser.parseFromString(html, "text/html");
-              const note = htmlDoc.getElementById(id);
-              if (note !== null) {
-                const html = processXRef(id, note);
-                instance.setContent(html);
-              } 
-            }).finally(() => {
-              instance.enable();
-              instance.show();
-            });
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
           }
         } else {
-          // See if we can fetch a full url (with no hash to target)
-          // This is a special case and we should probably do some content thinning / targeting
-          fetch(url)
+          // See if we can fetch this
+          fetch(url.split('#')[0])
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.querySelector('main.content');
+            const note = htmlDoc.getElementById(id);
             if (note !== null) {
-              // This should only happen for chapter cross references
-              // (since there is no id in the URL)
-              // remove the first header
-              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-                note.children[0].remove();
-              }
-              const html = processXRef(null, note);
+              const html = processXRef(id, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -1318,161 +1274,185 @@ and will be treated as NA</code></pre>
             instance.show();
           });
         }
-      }, function(instance) {
-      });
-    }
-        let selectedAnnoteEl;
-        const selectorForAnnotation = ( cell, annotation) => {
-          let cellAttr = 'data-code-cell="' + cell + '"';
-          let lineAttr = 'data-code-annotation="' +  annotation + '"';
-          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-          return selector;
-        }
-        const selectCodeLines = (annoteEl) => {
-          const doc = window.document;
-          const targetCell = annoteEl.getAttribute("data-target-cell");
-          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-          const lineIds = lines.map((line) => {
-            return targetCell + "-" + line;
-          })
-          let top = null;
-          let height = null;
-          let parent = null;
-          if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
-            }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
-            }
-            selectedAnnoteEl = annoteEl;
-          }
-        };
-        const unselectCodeLines = () => {
-          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-          elementsIds.forEach((elId) => {
-            const div = window.document.getElementById(elId);
-            if (div) {
-              div.remove();
-            }
-          });
-          selectedAnnoteEl = undefined;
-        };
-          // Handle positioning of the toggle
-      window.addEventListener(
-        "resize",
-        throttle(() => {
-          elRect = undefined;
-          if (selectedAnnoteEl) {
-            selectCodeLines(selectedAnnoteEl);
-          }
-        }, 10)
-      );
-      function throttle(fn, ms) {
-      let throttle = false;
-      let timer;
-        return (...args) => {
-          if(!throttle) { // first call gets through
-              fn.apply(this, args);
-              throttle = true;
-          } else { // all the others get throttled
-              if(timer) clearTimeout(timer); // cancel #2
-              timer = setTimeout(() => {
-                fn.apply(this, args);
-                timer = throttle = false;
-              }, ms);
-          }
-        };
-      }
-        // Attach click handler to the DT
-        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-        for (const annoteDlNode of annoteDls) {
-          annoteDlNode.addEventListener('click', (event) => {
-            const clickedEl = event.target;
-            if (clickedEl !== selectedAnnoteEl) {
-              unselectCodeLines();
-              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-              if (activeEl) {
-                activeEl.classList.remove('code-annotation-active');
-              }
-              selectCodeLines(clickedEl);
-              clickedEl.classList.add('code-annotation-active');
-            } else {
-              // Unselect the line
-              unselectCodeLines();
-              clickedEl.classList.remove('code-annotation-active');
-            }
-          });
-        }
-    const findCites = (el) => {
-      const parentEl = el.parentElement;
-      if (parentEl) {
-        const cites = parentEl.dataset.cites;
-        if (cites) {
-          return {
-            el,
-            cites: cites.split(' ')
-          };
-        } else {
-          return findCites(el.parentElement)
-        }
       } else {
-        return undefined;
-      }
-    };
-    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-    for (var i=0; i<bibliorefs.length; i++) {
-      const ref = bibliorefs[i];
-      const citeInfo = findCites(ref);
-      if (citeInfo) {
-        tippyHover(citeInfo.el, function() {
-          var popup = window.document.createElement('div');
-          citeInfo.cites.forEach(function(cite) {
-            var citeDiv = window.document.createElement('div');
-            citeDiv.classList.add('hanging-indent');
-            citeDiv.classList.add('csl-entry');
-            var biblioDiv = window.document.getElementById('ref-' + cite);
-            if (biblioDiv) {
-              citeDiv.innerHTML = biblioDiv.innerHTML;
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
             }
-            popup.appendChild(citeDiv);
-          });
-          return popup.innerHTML;
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
         });
       }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
     }
-  });
-  </script>
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
 </div> <!-- /content -->
 <footer class="footer">
   <div class="nav-footer">
