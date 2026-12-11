@@ -8,6 +8,11 @@ format:
 
 # 2026
 
+<div class="text-muted mt-4">11 Dec 2026</div>
+<h5><strong>AGU Fall Meeting 2026, San Francisco, USA</strong></h5>
+<p>Dingjin presented the poster <em>Unequal access to urban cooling concentrates double deprivation in mild climate US cities</em> (GC51M-0908) at the 2026 AGU Fall Meeting. The study maps where weak green-space cooling and low air-conditioning access overlap across U.S. cities.</p>
+<a href="projects_urban.qmd" class="btn btn-outline-primary">About this research</a>
+
 <div class="text-muted mt-4">8 Dec 2026</div>
 <h5><strong>New Paper Published in <em>Remote Sensing of Environment</em></strong></h5>
 <p>Comparing two global biomass products (ESA CCI Biomass and GEDI L4B) with USDA Forest Inventory and Analysis plots on U.S. Tribal lands, this study shows that local-scale bias in global aboveground biomass maps is closely linked to forest structural diversity and stand density, and that accounting for these factors greatly reduces prediction error.</p>
