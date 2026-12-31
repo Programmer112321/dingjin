@@ -833,3 +833,16 @@ body.quarto-dark .hp-treeline {
   .dropdown-menu[aria-labelledby="nav-menu-data--methods"] li { break-inside: avoid; }
   .dropdown-menu[aria-labelledby="nav-menu-data--methods"] .dropdown-header:not(:first-child) { break-before: column; }
 }
+
+/* ── Visitor map at the bottom of Blog/Notes ── */
+.visitor-map { margin-top: 3rem; }
+.visitor-map-box {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 8px;
+  border: 1px solid var(--bs-border-color);
+  border-radius: 8px;
+  background: #f3f8f5;
+  overflow: hidden;
+}
+.visitor-map-note { max-width: 720px; margin: 0.5rem auto 0; font-size: 0.8rem; color: var(--dc-muted); }

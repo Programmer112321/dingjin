@@ -74,7 +74,7 @@ ul.task-list li input[type="checkbox"] {
 <script>
 
   window.document.addEventListener("DOMContentLoaded", function (_event) {
-    const listingTargetEl = window.document.querySelector('#listing-listing .list');
+    const listingTargetEl = window.document.querySelector('#listing-all-posts .list');
     if (!listingTargetEl) {
       // No listing discovered, do not attach.
       return; 
@@ -87,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
-    window['quarto-listings']['listing-listing'] = new List('listing-listing', options);
+    window['quarto-listings']['listing-all-posts'] = new List('listing-all-posts', options);
 
     if (window['quarto-listing-loaded']) {
       window['quarto-listing-loaded']();
@@ -334,35 +334,7 @@ window.Quarto = {
 </header>
 
 
-<section id="posts" class="level2" style="display:none">
-<h2 style="display:none" class="anchored" data-anchor-id="posts">Posts</h2>
-<script>
-document.addEventListener('DOMContentLoaded', function () {
-  var items = [];
-  document.querySelectorAll('div.quarto-post').forEach(function (post) {
-    var h3   = post.querySelector('h3.listing-title');
-    var link = post.querySelector('a.title-link');
-    if (h3 && link) {
-      items.push({ title: h3.textContent.trim(), url: link.getAttribute('href') });
-    }
-  });
-  if (!items.length) return;
-
-  var tocUl = document.querySelector('#TOC ul');
-  if (!tocUl) return;
-  tocUl.innerHTML = items.map(function (p) {
-    return '<li class="nav-item toc-entry toc-h2">' +
-           '<a class="nav-link" href="' + p.url + '">' + p.title + '</a>' +
-           '</li>';
-  }).join('');
-});
-</script>
-
-
-
-</section>
-
-<div class="quarto-listing quarto-listing-container-default" id="listing-listing">
+<div id="listing-all-posts" class="quarto-listing quarto-listing-container-default">
 <div class="list quarto-listing-default">
 <div class="quarto-post image-right" data-index="0" data-categories="TGlEQVIlMjBBcHBsaWNhdGlvbg==" data-listing-date-sort="1781326800000" data-listing-file-modified-sort="1781449597304" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="10" data-listing-word-count-sort="1947">
 <div class="thumbnail">
@@ -629,7 +601,44 @@ Jan 18, 2026
 <div class="listing-no-matching d-none">
 No matching items
 </div>
-</div></main> <!-- /main -->
+</div>
+<section class="visitor-map" aria-label="Map of visitors">
+<h2 class="anchored">Where visitors come from</h2>
+<div class="visitor-map-box">
+<script type="text/javascript" id="mapmyvisitors" src="https://mapmyvisitors.com/map.js?d=LcazoPwlYEKJ_t0MRPHhZv2keQpH7UimXDw2xYG6hQ0&amp;cl=a9c2b0&amp;co=f3f8f5&amp;ct=333333&amp;cmo=1c4f7c&amp;cmn=a13c0b&amp;w=a"></script>
+</div>
+<p class="visitor-map-note">Visits to this page; counting started on 31 December 2026. Locations are approximate. Map by MapMyVisitors, which uses a cookie.</p>
+</section>
+<!-- Keep this hidden heading last: anything after it is hidden too. It makes the Posts list in the side menu. -->
+<section id="posts" class="level2" style="display:none">
+<h2 style="display:none" class="anchored" data-anchor-id="posts">Posts</h2>
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  var items = [];
+  document.querySelectorAll('div.quarto-post').forEach(function (post) {
+    var h3   = post.querySelector('h3.listing-title');
+    var link = post.querySelector('a.title-link');
+    if (h3 && link) {
+      items.push({ title: h3.textContent.trim(), url: link.getAttribute('href') });
+    }
+  });
+  if (!items.length) return;
+
+  var tocUl = document.querySelector('#TOC ul');
+  if (!tocUl) return;
+  tocUl.innerHTML = items.map(function (p) {
+    return '<li class="nav-item toc-entry toc-h2">' +
+           '<a class="nav-link" href="' + p.url + '">' + p.title + '</a>' +
+           '</li>';
+  }).join('');
+});
+</script>
+
+
+
+</section>
+
+</main> <!-- /main -->
 <canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
 
 <script>
@@ -1307,7 +1316,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>© 2026 Dingjin Chu. Please cite, and ask before reusing text or figures: <a href="mailto:dingjinchu@gmail.com">dingjinchu@gmail.com</a><br>Visits are counted without cookies, using GoatCounter.</p>
+<p>© 2026 Dingjin Chu. Please cite, and ask before reusing text or figures: <a href="mailto:dingjinchu@gmail.com">dingjinchu@gmail.com</a><br>Visits are counted with GoatCounter, without cookies. The visitor map on Blog/Notes is by MapMyVisitors, which uses a cookie.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
