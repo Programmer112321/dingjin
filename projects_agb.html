@@ -69,6 +69,15 @@ ul.task-list li input[type="checkbox"] {
     "search-label": "Search"
   }
 }</script>
+<script>
+  /* count the QR scan before leaving; the normal counter (count.js) would load too late */
+  window.goatcounter = { no_onload: true };
+  try {
+    if (localStorage.getItem("skipgc") !== "t" && !/^(localhost|127\.)/.test(location.hostname))
+      navigator.sendBeacon("https://dingjin.goatcounter.com/count?p=" + encodeURIComponent(location.pathname) +
+        "&t=" + encodeURIComponent("Poster QR code") + "&r=" + encodeURIComponent(document.referrer) + "&rnd=" + Math.random());
+  } catch (e) { /* never block the redirect */ }
+</script>
 <meta http-equiv="refresh" content="0; url=https://doi.org/10.1016/j.rse.2026.115823">
 <meta name="robots" content="noindex">
 <script>window.location.replace("https://doi.org/10.1016/j.rse.2026.115823");</script>
@@ -388,6 +397,9 @@ ul.task-list li input[type="checkbox"] {
   });
 })();
 </script>
+<!-- Visitor counts: https://dingjin.goatcounter.com (no cookies).
+     To leave out your own visits, open any page once with #toggle-goatcounter at the end of the address, in each browser. -->
+<script data-goatcounter="https://dingjin.goatcounter.com/count" async="" src="https://gc.zgo.at/count.js"></script>
 <script id="quarto-html-after-body" type="application/javascript">
 window.document.addEventListener("DOMContentLoaded", function (event) {
   const toggleBodyColorMode = (bsSheetEl) => {
@@ -956,7 +968,7 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
       &nbsp;
     </div>   
     <div class="nav-footer-center">
-<p>© 2026 Dingjin Chu. Please cite, and ask before reusing text or figures: <a href="mailto:dingjinchu@gmail.com">dingjinchu@gmail.com</a></p>
+<p>© 2026 Dingjin Chu. Please cite, and ask before reusing text or figures: <a href="mailto:dingjinchu@gmail.com">dingjinchu@gmail.com</a><br>Visits are counted without cookies, using GoatCounter.</p>
 </div>
     <div class="nav-footer-right">
       &nbsp;
