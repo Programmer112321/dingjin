@@ -1,0 +1,1147 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Machine Learning – Dingjin Chu</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./photo/icons/favicon_satellite.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ddd961a2510921635943dfbbd19534c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ae2d0dcda2edce4ab590422bb373b64f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="Machine Learning – Dingjin Chu">
+<meta property="og:description" content="PhD Student in Land Surface Ecology &amp; Geospatial Science at Oklahoma State University. Research on forest biomass, urban green space, and ecosystem disturbances.">
+<meta property="og:image" content="https://programmer112321.github.io/dingjin/photo/about/personal_profile.JPG">
+<meta property="og:site_name" content="Dingjin Chu">
+<meta name="twitter:title" content="Machine Learning – Dingjin Chu">
+<meta name="twitter:description" content="PhD Student in Land Surface Ecology &amp; Geospatial Science at Oklahoma State University.">
+<meta name="twitter:image" content="https://programmer112321.github.io/dingjin/photo/about/personal_profile.JPG">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title"><i class="bi bi-broadcast-pin"></i> Dingjin Chu</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./projects_intro.html">
+ <span class="dropdown-text">Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_forest_agb.html">
+ <span class="dropdown-text">Forest Above-Ground Biomass Estimation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_disturbance.html">
+ <span class="dropdown-text">Ecosystem Response to Disturbances</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_urban.html">
+ <span class="dropdown-text">Cooling Effect of Urban Green Space</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_people.html">
+ <span class="dropdown-text">People and the Environment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research_lidar_upscaling.html">
+ <span class="dropdown-text">LiDAR Upscaling Review</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-datasets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Datasets</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-datasets">    
+        <li>
+    <a class="dropdown-item" href="./datasets_intro.html">
+ <span class="dropdown-text">Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_lidar.html">
+ <span class="dropdown-text">LiDAR</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_optical.html">
+ <span class="dropdown-text">Optical Remote Sensing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_radar.html">
+ <span class="dropdown-text">Radar</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_field.html">
+ <span class="dropdown-text">Field Investigation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_derived.html">
+ <span class="dropdown-text">Derived Products</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methods">    
+        <li>
+    <a class="dropdown-item" href="./methods_intro.html">
+ <span class="dropdown-text">Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_statistical.html">
+ <span class="dropdown-text">Statistical Modeling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_ml.html">
+ <span class="dropdown-text">Machine Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_causal.html">
+ <span class="dropdown-text">Causal Inference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_process.html">
+ <span class="dropdown-text">Process-Based Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_assumptions.html">
+ <span class="dropdown-text">Key Assumptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_metrics.html">
+ <span class="dropdown-text">Evaluation Metrics</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./cv.html"> 
+<span class="menu-text">About Me</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./news.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blog.html"> 
+<span class="menu-text">Blog/Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#contact-me"> 
+<span class="menu-text">Contact Me</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Programmer112321"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/dingjin-chu-892ba7352/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=XzIFKvMAAAAJ&amp;hl=en"> 
+<span class="menu-text"><img src="photo/icons/scholar_logo.svg" alt="Google Scholar" style="height:20px; vertical-align:middle; margin-top:-2px;"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Chu%2C%20Dingjin%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch"> 
+<span class="menu-text"><img src="photo/icons/zenodo_logo.svg" alt="Zenodo" style="height:20px; vertical-align:middle; margin-top:-2px;"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#interpretable-knowledge-guided-machine-learning" id="toc-interpretable-knowledge-guided-machine-learning" class="nav-link active" data-scroll-target="#interpretable-knowledge-guided-machine-learning">1 · Interpretable &amp; Knowledge-Guided Machine Learning</a></li>
+  <li><a href="#deep-learning" id="toc-deep-learning" class="nav-link" data-scroll-target="#deep-learning">2 · Deep Learning</a></li>
+  <li><a href="#machine-learning-for-lidar-point-cloud-processing" id="toc-machine-learning-for-lidar-point-cloud-processing" class="nav-link" data-scroll-target="#machine-learning-for-lidar-point-cloud-processing">3 · Machine Learning for LiDAR Point Cloud Processing</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Machine Learning</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>Machine learning (ML) algorithms learn predictive mappings from data without being explicitly programmed with domain equations. In ecological and remote sensing research, three broad families are in active use: <strong>interpretable / knowledge-guided machine learning</strong>, which prioritizes transparency and the integration of domain theory; <strong>deep learning</strong>, which leverages hierarchical neural architectures for high-dimensional inputs such as imagery and point clouds; and their joint application to <strong>3D LiDAR point cloud processing</strong>, where the geometry and density of millions of returns demand specialized architectures.</p>
+<hr>
+<section id="interpretable-knowledge-guided-machine-learning" class="level2">
+<h2 class="anchored" data-anchor-id="interpretable-knowledge-guided-machine-learning">1 · Interpretable &amp; Knowledge-Guided Machine Learning</h2>
+<section id="ensemble-tree-methods" class="level3">
+<h3 class="anchored" data-anchor-id="ensemble-tree-methods">Ensemble Tree Methods</h3>
+<p><strong>Random Forest</strong> constructs many decorrelated decision trees via bootstrap sampling and random feature subsets at each split, then averages predictions to achieve strong accuracy alongside built-in variable importance estimates. <strong>Gradient boosting methods</strong> (XGBoost, LightGBM) build trees sequentially so each tree corrects the residuals of the prior ensemble through gradient descent on the loss function — typically outperforming Random Forest on tabular ecological data with sufficient training samples.</p>
+<hr>
+</section>
+<section id="interpretability-tools-shap" class="level3">
+<h3 class="anchored" data-anchor-id="interpretability-tools-shap">Interpretability Tools — SHAP</h3>
+<p><strong>SHAP (SHapley Additive exPlanations)</strong> provides post-hoc interpretability by decomposing each prediction into additive contributions from individual features, grounded in cooperative game theory. For ecological applications this means a Random Forest or XGBoost biomass estimate can be attributed to specific drivers — canopy height, VPD, soil moisture — with directional and magnitude information. SHAP interaction values further reveal how two predictors jointly modulate predictions, enabling physically meaningful analysis of black-box ensembles.</p>
+<hr>
+</section>
+<section id="knowledge-guided-physics-informed-ml" class="level3">
+<h3 class="anchored" data-anchor-id="knowledge-guided-physics-informed-ml">Knowledge-Guided / Physics-Informed ML</h3>
+<p>Purely data-driven models can violate physical laws (e.g., predicting negative biomass, or NPP that exceeds radiation limits) and fail outside training conditions. Knowledge-guided ML embeds domain constraints directly into the learning process:</p>
+<ul>
+<li><strong>Physics-informed loss functions</strong> — add penalty terms that penalize violations of energy balance, mass conservation, or known monotonic relationships (e.g., GPP must increase with radiation up to light saturation)</li>
+<li><strong>Feature engineering from process understanding</strong> — input features are constructed as physically meaningful compound variables (fAPAR × PAR, VPD × stomatal conductance proxy) rather than raw band reflectances</li>
+<li><strong>Hybrid PBM–ML models</strong> — a process-based model provides baseline predictions; ML corrects residuals arising from structural error or missing processes; the combined output respects physical bounds while capturing complex patterns</li>
+<li><strong>Transfer learning with domain adaptation</strong> — pre-trained models are fine-tuned on target ecosystems with physical consistency constraints, reducing the labeled data requirement</li>
+</ul>
+<p>These approaches improve generalization to novel climate or land-cover conditions where purely empirical models degrade.</p>
+<hr>
+</section>
+<section id="advantages" class="level3">
+<h3 class="anchored" data-anchor-id="advantages">Advantages</h3>
+<ul>
+<li><strong>Captures complex nonlinearity</strong> — no assumption of linearity, monotonicity, or specific functional form</li>
+<li><strong>Handles high-dimensional inputs</strong> — spectral bands, LiDAR metrics, topographic derivatives, and climate variables can all enter jointly</li>
+<li><strong>Built-in variable importance</strong> — tree ensembles naturally rank predictor relevance; SHAP provides directional attribution</li>
+<li><strong>Physically consistent outputs</strong> — knowledge-guided constraints prevent ecologically implausible predictions</li>
+<li><strong>Scalable</strong> — scales to millions of training samples; GPU-accelerated variants scale further</li>
+</ul>
+<hr>
+</section>
+<section id="disadvantages" class="level3">
+<h3 class="anchored" data-anchor-id="disadvantages">Disadvantages</h3>
+<ul>
+<li><strong>Poor extrapolation without constraints</strong> — purely data-driven models are unreliable outside the feature space of training data</li>
+<li><strong>Overfitting</strong> — without careful spatial cross-validation, accuracy metrics are inflated by spatial autocorrelation</li>
+<li><strong>No inherent uncertainty</strong> — point predictions require additional frameworks (quantile regression forests, conformal prediction) for intervals</li>
+<li><strong>Stationarity assumption</strong> — models trained on current conditions may fail under non-stationary climate regimes</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="deep-learning" class="level2">
+<h2 class="anchored" data-anchor-id="deep-learning">2 · Deep Learning</h2>
+<p>Deep learning (DL) uses multi-layer neural networks to learn hierarchical feature representations directly from raw data, bypassing hand-crafted feature engineering. For remote sensing and ecological research, four architectures dominate.</p>
+<hr>
+<section id="convolutional-neural-networks-cnns" class="level3">
+<h3 class="anchored" data-anchor-id="convolutional-neural-networks-cnns">Convolutional Neural Networks (CNNs)</h3>
+<p>CNNs apply learned spatial filters (kernels) across image grids in successive layers, progressively extracting local-to-global features. In remote sensing they are the standard architecture for land cover classification, tree crown delineation, and urban mapping from multispectral or hyperspectral raster data. Encoder–decoder variants (U-Net, DeepLab) produce pixel-wise segmentation outputs used for canopy and impervious surface mapping.</p>
+<hr>
+</section>
+<section id="recurrent-networks-transformers-for-time-series" class="level3">
+<h3 class="anchored" data-anchor-id="recurrent-networks-transformers-for-time-series">Recurrent Networks &amp; Transformers for Time Series</h3>
+<p><strong>LSTMs</strong> and <strong>GRUs</strong> capture temporal dependencies in satellite time-series (e.g., Landsat/Sentinel-2 EVI or LAI stacks) for phenology extraction, disturbance detection, and GPP estimation. <strong>Vision Transformers (ViT)</strong> and temporal attention mechanisms increasingly replace recurrent layers, using self-attention to weight the relative importance of observations across time and space — including irregular acquisition intervals from cloud masking.</p>
+<hr>
+</section>
+<section id="graph-neural-networks-gnns" class="level3">
+<h3 class="anchored" data-anchor-id="graph-neural-networks-gnns">Graph Neural Networks (GNNs)</h3>
+<p>GNNs operate on irregular graph-structured data rather than grids, making them naturally suited to ecological networks (species interaction graphs, plot connectivity) and, increasingly, to point cloud processing where each return is a node with spatial edges to neighbors.</p>
+<hr>
+</section>
+<section id="advantages-1" class="level3">
+<h3 class="anchored" data-anchor-id="advantages-1">Advantages</h3>
+<ul>
+<li><strong>State-of-the-art accuracy</strong> on image classification, segmentation, and time-series tasks</li>
+<li><strong>Automatic feature learning</strong> — no manual spectral index or texture feature engineering</li>
+<li><strong>Flexible architectures</strong> — can be adapted to multi-modal inputs (imagery + LiDAR + SAR)</li>
+<li><strong>Transfer learning</strong> — ImageNet- or Satlas-pretrained backbones require far less labeled ecological data for fine-tuning</li>
+</ul>
+<hr>
+</section>
+<section id="disadvantages-1" class="level3">
+<h3 class="anchored" data-anchor-id="disadvantages-1">Disadvantages</h3>
+<ul>
+<li><strong>Data hungry</strong> — requires large labeled datasets that are expensive to produce in remote sensing</li>
+<li><strong>Computationally intensive</strong> — GPU clusters required for training at scale</li>
+<li><strong>Black-box behavior</strong> — interpretability requires additional tools (GradCAM, attention visualization)</li>
+<li><strong>Spatial autocorrelation risk</strong> — geographic train/test splits essential to avoid inflated accuracy</li>
+</ul>
+<hr>
+</section>
+</section>
+<section id="machine-learning-for-lidar-point-cloud-processing" class="level2">
+<h2 class="anchored" data-anchor-id="machine-learning-for-lidar-point-cloud-processing">3 · Machine Learning for LiDAR Point Cloud Processing</h2>
+<p>Airborne, spaceborne, and terrestrial LiDAR systems produce point clouds — unordered sets of 3D returns (x, y, z) with optional intensity and return-number attributes. Extracting ecologically and structurally meaningful information from these clouds requires algorithms that handle irregular spatial sampling, variable density, and occlusion. ML and DL have transformed point cloud analysis across four core tasks.</p>
+<hr>
+<section id="point-cloud-classification-semantic-segmentation" class="level3">
+<h3 class="anchored" data-anchor-id="point-cloud-classification-semantic-segmentation">Point Cloud Classification &amp; Semantic Segmentation</h3>
+<p>Assigning each return a semantic label (ground, low/medium/high vegetation, building, noise) is the foundational step for any downstream analysis. Classical approaches (height-above-ground thresholds, normalized cut clustering) have been largely replaced by:</p>
+<ul>
+<li><strong>PointNet / PointNet++</strong> — pioneer architectures that process raw (x, y, z) point sets directly using shared MLP layers and local neighborhood aggregation (set abstraction), learning per-point and global features without voxelization. Widely applied to classify airborne LiDAR returns into ground, shrub, tree, and structure classes.</li>
+<li><strong>RandLA-Net</strong> — efficient random sampling with local feature aggregation, enabling semantic segmentation of large outdoor scenes with tens of millions of points at low memory cost.</li>
+<li><strong>KPConv (Kernel Point Convolution)</strong> — defines convolution kernels in 3D space anchored at kernel points, enabling spatially consistent feature learning without a regular grid; highly accurate for ALS forest classification.</li>
+</ul>
+<hr>
+</section>
+<section id="individual-tree-detection-crown-segmentation" class="level3">
+<h3 class="anchored" data-anchor-id="individual-tree-detection-crown-segmentation">Individual Tree Detection &amp; Crown Segmentation</h3>
+<ul>
+<li><strong>3D Instance Segmentation</strong> — models such as <strong>PointGroup</strong>, <strong>HAIS</strong>, and <strong>Mask3D</strong> extend semantic segmentation to individual instance delineation, separating adjacent tree crowns in dense forest canopy point clouds.</li>
+<li><strong>Deep Learning–Enhanced Watershed / Region Growing</strong> — CNN-predicted seed points or crown probability maps guide classical watershed segmentation on normalized canopy height models (nCHMs), combining the interpretability of raster-based methods with DL accuracy.</li>
+<li><strong>RANSAC + GNN</strong> — trunk detection via RANSAC cylinder fitting, followed by GNN-based crown-to-trunk association for individual tree isolation in terrestrial LiDAR (TLS) scenes.</li>
+</ul>
+<hr>
+</section>
+<section id="biomass-structural-attribute-estimation" class="level3">
+<h3 class="anchored" data-anchor-id="biomass-structural-attribute-estimation">Biomass &amp; Structural Attribute Estimation</h3>
+<p>Once point clouds are segmented, ML models translate 3D structural metrics into forest inventory attributes:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 47%">
+<col style="width: 52%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Target attribute</th>
+<th>Common ML approach</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Above-ground biomass (AGB)</td>
+<td>Random Forest / XGBoost from height percentiles, canopy cover, density metrics</td>
+</tr>
+<tr class="even">
+<td>Tree height &amp; crown volume</td>
+<td>Direct measurement from segmented point cloud; DL refinement for overlapping crowns</td>
+</tr>
+<tr class="odd">
+<td>Leaf area index (LAI)</td>
+<td>Gap fraction inversion from TLS hemispherical profiles; RF from ALS density layers</td>
+</tr>
+<tr class="even">
+<td>Stem diameter (DBH)</td>
+<td>RANSAC cylinder fitting on TLS trunk returns; CNN regression on cross-sectional slices</td>
+</tr>
+<tr class="odd">
+<td>Wood volume</td>
+<td>Quantitative Structure Models (QSM: TreeQSM, AdQSM) reconstructing branching geometry</td>
+</tr>
+</tbody>
+</table>
+<hr>
+</section>
+<section id="change-detection-forest-disturbance-mapping" class="level3">
+<h3 class="anchored" data-anchor-id="change-detection-forest-disturbance-mapping">Change Detection &amp; Forest Disturbance Mapping</h3>
+<p>Multi-temporal ALS or repeat GEDI acquisitions enable 3D change detection beyond what 2D imagery can resolve:</p>
+<ul>
+<li><strong>Siamese PointNet</strong> and <strong>3D U-Net change detection</strong> networks take paired pre/post point clouds as dual-branch inputs and predict per-point change labels (mortality, growth, windthrow, harvest)</li>
+<li><strong>Height difference rasters + RF classification</strong> — differencing normalized canopy height models between epochs, then classifying change magnitude and spatial pattern with Random Forest to distinguish disturbance type (fire scorch vs.&nbsp;mechanical harvest vs.&nbsp;wind damage)</li>
+<li><strong>GEDI L2A/L4A time series</strong> — footprint-level RH metrics (RH50, RH98) tracked across repeat acquisitions with anomaly detection (isolation forest, LSTM autoencoder) to flag canopy loss events at near-global scale</li>
+</ul>
+<hr>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Return to <a href="./methods_statistical.html">Statistical Modeling</a> or continue to <a href="./methods_causal.html">Causal Inference</a>.</p>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+
+<script>
+(function () {
+  var canvas = document.getElementById('bg-canvas');
+  /* the homepage has its own globe animation: no particle background there */
+  if (document.querySelector('.hp-home')) { canvas.remove(); return; }
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var N = 90;
+  var maxDist = 130;
+
+  /* ── Detect dark mode ─────────────────────────────────── */
+  function isDark() {
+    return document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+           document.body.classList.contains('quarto-dark') ||
+           window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function dotColor()  { return isDark() ? 'rgba(130,190,255,0.75)' : 'rgba(50,120,200,0.55)'; }
+  function lineColor(a){ return isDark() ? 'rgba(130,190,255,'+a+')' : 'rgba(50,120,200,'+a+')'; }
+
+  /* ── Particle constructor ─────────────────────────────── */
+  function Particle() {
+    this.reset(true);
+  }
+  Particle.prototype.reset = function (initial) {
+    this.x  = Math.random() * canvas.width;
+    this.y  = initial ? Math.random() * canvas.height : -5;
+    this.vx = (Math.random() - 0.5) * 0.45;
+    this.vy = (Math.random() - 0.5) * 0.45;
+    this.r  = Math.random() * 1.8 + 0.8;
+  };
+
+  /* ── Init / resize ────────────────────────────────────── */
+  function init() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    if (particles.length === 0) {
+      for (var i = 0; i < N; i++) particles.push(new Particle());
+    }
+  }
+
+  /* ── Animation loop ───────────────────────────────────── */
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    /* connections */
+    for (var i = 0; i < N; i++) {
+      for (var j = i + 1; j < N; j++) {
+        var dx   = particles[i].x - particles[j].x;
+        var dy   = particles[i].y - particles[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < maxDist) {
+          var alpha = (1 - dist / maxDist) * 0.28;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = lineColor(alpha);
+          ctx.lineWidth   = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* dots */
+    ctx.fillStyle = dotColor();
+    for (var k = 0; k < N; k++) {
+      var p = particles[k];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < -10) p.x = canvas.width  + 5;
+      if (p.x > canvas.width  + 10) p.x = -5;
+      if (p.y < -10) p.y = canvas.height + 5;
+      if (p.y > canvas.height + 10) p.y = -5;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', function () {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  init();
+  draw();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  /* ── Block drag-and-drop of images ──────────────────────── */
+  document.addEventListener("dragstart", function (e) {
+    if (e.target.tagName === "IMG") {
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/programmer112321\.github\.io\/dingjin\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Dingjin Chu. Please cite, and ask before reusing text or figures: <a href="mailto:dingjinchu@gmail.com">dingjinchu@gmail.com</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>

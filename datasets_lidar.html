@@ -1,0 +1,1215 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.6.42">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>LiDAR Datasets – Dingjin Chu</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<link href="./photo/icons/favicon_satellite.svg" rel="icon" type="image/svg+xml">
+<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-dark-b53751a350365c71b6c909e95f209ed1.css" rel="prefetch" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-ddd961a2510921635943dfbbd19534c4.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-dark-ae2d0dcda2edce4ab590422bb373b64f.min.css" rel="prefetch" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+
+<link rel="stylesheet" href="styles.css">
+<meta property="og:title" content="LiDAR Datasets – Dingjin Chu">
+<meta property="og:description" content="PhD Student in Land Surface Ecology &amp; Geospatial Science at Oklahoma State University. Research on forest biomass, urban green space, and ecosystem disturbances.">
+<meta property="og:image" content="https://programmer112321.github.io/dingjin/photo/about/personal_profile.JPG">
+<meta property="og:site_name" content="Dingjin Chu">
+<meta name="twitter:title" content="LiDAR Datasets – Dingjin Chu">
+<meta name="twitter:description" content="PhD Student in Land Surface Ecology &amp; Geospatial Science at Oklahoma State University.">
+<meta name="twitter:image" content="https://programmer112321.github.io/dingjin/photo/about/personal_profile.JPG">
+<meta name="twitter:card" content="summary_large_image">
+</head>
+
+<body class="nav-fixed">
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title"><i class="bi bi-broadcast-pin"></i> Dingjin Chu</span>
+    </a>
+  </div>
+            <div id="quarto-search" class="" title="Search"></div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" role="menu" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./projects_intro.html">
+ <span class="dropdown-text">Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_forest_agb.html">
+ <span class="dropdown-text">Forest Above-Ground Biomass Estimation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_disturbance.html">
+ <span class="dropdown-text">Ecosystem Response to Disturbances</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_urban.html">
+ <span class="dropdown-text">Cooling Effect of Urban Green Space</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./projects_people.html">
+ <span class="dropdown-text">People and the Environment</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./research_lidar_upscaling.html">
+ <span class="dropdown-text">LiDAR Upscaling Review</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-datasets" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Datasets</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-datasets">    
+        <li>
+    <a class="dropdown-item" href="./datasets_intro.html">
+ <span class="dropdown-text">Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_lidar.html">
+ <span class="dropdown-text">LiDAR</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_optical.html">
+ <span class="dropdown-text">Optical Remote Sensing</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_radar.html">
+ <span class="dropdown-text">Radar</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_field.html">
+ <span class="dropdown-text">Field Investigation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./datasets_derived.html">
+ <span class="dropdown-text">Derived Products</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-methods" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Methods</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-methods">    
+        <li>
+    <a class="dropdown-item" href="./methods_intro.html">
+ <span class="dropdown-text">Introduction</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_statistical.html">
+ <span class="dropdown-text">Statistical Modeling</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_ml.html">
+ <span class="dropdown-text">Machine Learning</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_causal.html">
+ <span class="dropdown-text">Causal Inference</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_process.html">
+ <span class="dropdown-text">Process-Based Models</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_assumptions.html">
+ <span class="dropdown-text">Key Assumptions</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./methods_metrics.html">
+ <span class="dropdown-text">Evaluation Metrics</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./cv.html"> 
+<span class="menu-text">About Me</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./publications.html"> 
+<span class="menu-text">Publications</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./news.html"> 
+<span class="menu-text">News</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./blog.html"> 
+<span class="menu-text">Blog/Notes</span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html#contact-me"> 
+<span class="menu-text">Contact Me</span></a>
+  </li>  
+</ul>
+            <ul class="navbar-nav navbar-nav-scroll ms-auto">
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/Programmer112321"> <i class="bi bi-github" role="img" aria-label="GitHub">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item compact">
+    <a class="nav-link" href="https://www.linkedin.com/in/dingjin-chu-892ba7352/"> <i class="bi bi-linkedin" role="img" aria-label="LinkedIn">
+</i> 
+<span class="menu-text"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://scholar.google.com/citations?user=XzIFKvMAAAAJ&amp;hl=en"> 
+<span class="menu-text"><img src="photo/icons/scholar_logo.svg" alt="Google Scholar" style="height:20px; vertical-align:middle; margin-top:-2px;"></span></a>
+  </li>  
+  <li class="nav-item">
+    <a class="nav-link" href="https://zenodo.org/search?q=metadata.creators.person_or_org.name%3A%22Chu%2C%20Dingjin%22&amp;l=list&amp;p=1&amp;s=10&amp;sort=bestmatch"> 
+<span class="menu-text"><img src="photo/icons/zenodo_logo.svg" alt="Zenodo" style="height:20px; vertical-align:middle; margin-top:-2px;"></span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
+</div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Contents</h2>
+   
+  <ul class="collapse">
+  <li><a href="#airborne" id="toc-airborne" class="nav-link active" data-scroll-target="#airborne">Airborne LiDAR</a></li>
+  <li><a href="#spaceborne" id="toc-spaceborne" class="nav-link" data-scroll-target="#spaceborne">Spaceborne LiDAR</a></li>
+  <li><a href="#terrestrial" id="toc-terrestrial" class="nav-link" data-scroll-target="#terrestrial">Terrestrial LiDAR</a></li>
+  <li><a href="#portals" id="toc-portals" class="nav-link" data-scroll-target="#portals">Data Portals</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">LiDAR Datasets</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>LiDAR datasets organized by acquisition platform — airborne, spaceborne, and ground-based terrestrial scanners — plus derived global products and multi-source data portals.</p>
+<div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin:1rem 0 1.5rem 0; padding:0.85rem 1rem; background:rgba(0,0,0,0.03); border-radius:8px;">
+<p><a href="#airborne" class="btn btn-outline-secondary btn-sm">Airborne LiDAR</a> <a href="#spaceborne" class="btn btn-outline-secondary btn-sm">Spaceborne LiDAR</a> <a href="#terrestrial" class="btn btn-outline-secondary btn-sm">Terrestrial LiDAR</a> <a href="#portals" class="btn btn-outline-secondary btn-sm">Data Portals</a></p>
+</div>
+<hr>
+<section id="airborne" class="level2">
+<h2 class="anchored" data-anchor-id="airborne">Airborne LiDAR</h2>
+<p>Airborne discrete-return and full-waveform LiDAR sensors flown on aircraft, providing high-density point clouds for terrain mapping, forest structure, and urban analysis.</p>
+<hr>
+<section id="usgs-3dep-urban-forest-near-central-park-new-york-city" class="level3">
+<h3 class="anchored" data-anchor-id="usgs-3dep-urban-forest-near-central-park-new-york-city">USGS 3DEP — Urban Forest Near Central Park, New York City</h3>
+<p>The datasets shown here are airborne LiDAR point clouds from two open-access programs: the <strong>USGS 3D Elevation Program (3DEP)</strong>, a nationwide topographic mapping initiative, and the <strong>NEON Airborne Observation Platform (AOP)</strong>, which collects high-density ecological LiDAR across NEON field sites. Both programs provide data freely to the public.</p>
+<p><strong>Source:</strong> USGS 3DEP · NAD83(2011) / UTM Zone 18N <strong>Area:</strong> ~2.04 km² · <strong>Points:</strong> 2.21 million · <strong>Density:</strong> ~1.08 pts/m² <strong>Elevation range:</strong> −10 m to +385 m (ground to building rooftops)</p>
+<div class="quarto-figure quarto-figure-center" style="border-radius:6px; margin-bottom:0.75rem;">
+<figure class="figure">
+<p><img src="photo/research/FY25_3DEP_ByYear_Resized.gif" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Annual 3DEP collection progress by fiscal year — showing the steady expansion of high-resolution lidar coverage across the contiguous United States (USGS).</figcaption>
+</figure>
+</div>
+<p>This tile covers a section of Manhattan adjacent to Central Park. The map below shows the exact footprint of the dataset on a satellite basemap.</p>
+<iframe src="widgets/central_park_map.html" width="100%" height="420px" style="border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 1rem;" frameborder="0">
+</iframe>
+<p>The 3D viewer below renders the point cloud colored by elevation. Rotate with left-click, pan with right-click, and scroll to zoom. The tall peaks (orange–red) are Manhattan skyscrapers; the flat ground surface and below-grade infrastructure appear in purple–blue.</p>
+<iframe src="widgets/central_park_3d.html" width="100%" height="580px" style="border: 1px solid #dee2e6; border-radius: 6px;" frameborder="0">
+</iframe>
+<hr>
+</section>
+<section id="neon-aop-small-tree-plot" class="level3">
+<h3 class="anchored" data-anchor-id="neon-aop-small-tree-plot">NEON AOP — Small Tree Plot</h3>
+<p><strong>Source:</strong> NEON Airborne Observation Platform · WGS 84 / UTM Zone 6N <strong>Area:</strong> ~399 m² · <strong>Points:</strong> 10.4 thousand · <strong>Density:</strong> ~26 pts/m² <strong>Elevation range:</strong> 0 m to 17.3 m (ground to crown top)</p>
+<p>A high-density NEON AOP scan (~20 m × 20 m) of a small tree stand. At 26 pts/m² the scan resolves individual tree crowns and branching structure in detail. All points are shown — no subsampling. Colors show elevation from ground (dark green) to canopy top (yellow).</p>
+<iframe src="widgets/tree_3d.html" width="100%" height="550px" style="border: 1px solid #dee2e6; border-radius: 6px;" frameborder="0">
+</iframe>
+<hr>
+</section>
+<section id="lvis-land-vegetation-and-ice-sensor-nasa" class="level3">
+<h3 class="anchored" data-anchor-id="lvis-land-vegetation-and-ice-sensor-nasa">LVIS — Land, Vegetation, and Ice Sensor (NASA)</h3>
+<p><strong>LVIS</strong> is a NASA airborne full-waveform LiDAR system designed for high-sensitivity vegetation and ice surface profiling. Unlike discrete-return systems, LVIS records the complete waveform of each laser return, enabling retrieval of canopy vertical structure (plant area index, foliage profiles) and ground elevation simultaneously — similar to GEDI but from airborne campaigns with higher density.</p>
+<p><strong>Agency:</strong> NASA Goddard Space Flight Center <strong>Sensor:</strong> Full-waveform 1064 nm LiDAR (airborne) <strong>Footprint size:</strong> ~10–25 m diameter (varies with aircraft altitude) <strong>Along-track density:</strong> Variable; typically higher than spaceborne systems (~1–5 footprints/m along-track) <strong>Coverage:</strong> Campaign-based; missions include Amazon, Congo, boreal forests (Canada/Alaska), Greenland Ice Sheet, Antarctic Peninsula, African savannas <strong>Key products:</strong> Ground elevation, canopy top height, waveform-derived plant area density profiles, RH metrics comparable to GEDI <strong>Key applications:</strong> Forest biomass calibration/validation, tropical and boreal canopy structure, ice surface change, comparison studies with GEDI and ICESat-2</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>LVIS data are freely available through <a href="https://earthdata.nasa.gov">NASA EarthData</a> and the <a href="https://lvis.gsfc.nasa.gov">LVIS project website</a>.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="spaceborne" class="level2">
+<h2 class="anchored" data-anchor-id="spaceborne">Spaceborne LiDAR</h2>
+<p>Satellite-borne LiDAR instruments providing global coverage of surface elevation, canopy height, and biomass at footprint scales.</p>
+<hr>
+<section id="gedi" class="level3">
+<h3 class="anchored" data-anchor-id="gedi">GEDI</h3>
+<div class="quarto-figure quarto-figure-center" style="border-radius: 6px; margin: 1rem 0;">
+<figure class="figure">
+<p><img src="photo/research/GEDI.png" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption><em>GEDI (Global Ecosystem Dynamics Investigation) — NASA LiDAR instrument aboard the ISS for measuring forest structure and biomass.</em></figcaption>
+</figure>
+</div>
+<p>GEDI is a full-waveform LiDAR instrument mounted on the International Space Station. It provides high-resolution measurements of forest vertical structure, canopy height, and above-ground biomass at global scale.</p>
+<p><strong>Agency:</strong> NASA Goddard Space Flight Center <strong>Sensor:</strong> Three 1064 nm full-waveform LiDAR lasers <strong>Footprint size:</strong> ~25 m diameter <strong>Along-track spacing:</strong> ~60 m · <strong>Cross-track spacing:</strong> ~600 m <strong>Coverage:</strong> ~51.6°N to 51.6°S (ISS orbital range) <strong>Key products:</strong> Canopy height (RH metrics), Plant Area Index (PAI), Above-ground biomass density (AGBD)</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>GEDI data are freely available through <a href="https://earthdata.nasa.gov">NASA EarthData</a> and <a href="https://earthengine.google.com">Google Earth Engine</a>.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="icesat-2-nasa" class="level3">
+<h3 class="anchored" data-anchor-id="icesat-2-nasa">ICESat-2 — NASA</h3>
+<p><strong>ICESat-2</strong> (Ice, Cloud, and land Elevation Satellite-2) uses a photon-counting LiDAR (ATLAS) to measure surface elevation globally with centimeter-level precision. While primarily designed for ice sheet and sea ice monitoring, ICESat-2 is increasingly used for global forest canopy height estimation and terrain mapping.</p>
+<p><strong>Agency:</strong> NASA Goddard Space Flight Center <strong>Sensor:</strong> ATLAS (Advanced Topographic Laser Altimeter System) — 532 nm photon-counting LiDAR <strong>Footprint size:</strong> ~17 m diameter <strong>Along-track spacing:</strong> ~0.7 m (photon level) <strong>Beam configuration:</strong> 3 pairs of strong/weak beams (6 beams total) <strong>Temporal resolution:</strong> 91-day exact repeat cycle <strong>Coverage:</strong> Global, up to ±88° latitude <strong>Key products:</strong> - <strong>ATL03</strong> — Global geolocated photons - <strong>ATL06</strong> — Land ice surface height - <strong>ATL08</strong> — Land and vegetation height (canopy top, terrain) - <strong>ATL13</strong> — Inland water surface height <strong>Key applications:</strong> Forest canopy height, ice sheet mass balance, sea ice freeboard, lake and river water levels, terrain DEM</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>ICESat-2 data are freely available through <a href="https://earthdata.nasa.gov">NASA EarthData</a> and <a href="https://openaltimetry.earthdatacloud.nasa.gov">OpenAltimetry</a>.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="terrestrial" class="level2">
+<h2 class="anchored" data-anchor-id="terrestrial">Terrestrial LiDAR</h2>
+<p>Ground-based Terrestrial Laser Scanning (TLS) instruments measure three-dimensional forest or ecosystem structure at millimeter-to-centimeter resolution from fixed scan positions. TLS is the only approach that resolves individual trunk geometry, branch architecture, and leaf-level canopy structure within a plot, making it the gold standard for validating airborne and spaceborne biomass estimates.</p>
+<hr>
+<section id="neon-terrestrial-lidar-scanning-tls" class="level3">
+<h3 class="anchored" data-anchor-id="neon-terrestrial-lidar-scanning-tls">NEON Terrestrial LiDAR Scanning (TLS)</h3>
+<p><strong>NEON</strong> deploys a tripod-mounted terrestrial laser scanner at field sites across the United States as part of its standardized ecological observatory program. TLS scans are co-located with NEON woody plant vegetation structure plots and NEON AOP airborne collections, enabling direct multi-scale comparisons from individual stems to landscape.</p>
+<p><strong>Agency:</strong> National Ecological Observatory Network (NEON / Battelle) <strong>Product code:</strong> DP1.10098.001 — Terrestrial Lidar Scanning <strong>Sensor:</strong> RIEGL VZ-400 or equivalent phase-based/time-of-flight scanner <strong>Scan density:</strong> Typically &gt;1,000 pts/m² within 30–50 m of scan position <strong>Coverage:</strong> 47 NEON terrestrial field sites across 20 eco-climatic domains (CONUS, Alaska, Hawaii, Puerto Rico) <strong>Temporal coverage:</strong> Ongoing from ~2017; most sites have ≥3 annual scan campaigns <strong>Key variables:</strong> 3D point cloud of plot-level forest structure; co-registered multiple scan positions per plot <strong>Key applications:</strong> Individual tree volume estimation, allometric model calibration, canopy gap fraction, validation of GEDI/ICESat-2/airborne AGB estimates, 4D change detection of tree growth and mortality</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>NEON TLS data (DP1.10098.001) are freely available through the <a href="https://data.neonscience.org">NEON Data Portal</a>. The <code>neonUtilities</code> R package and <code>neonstore</code> simplify bulk download and processing.</p>
+</div>
+</div>
+<hr>
+</section>
+<section id="community-tls-forest-benchmark-datasets" class="level3">
+<h3 class="anchored" data-anchor-id="community-tls-forest-benchmark-datasets">Community TLS Forest Benchmark Datasets</h3>
+<p>A growing body of research groups have deposited open TLS forest datasets on <strong>Zenodo</strong> and <strong>PANGAEA</strong> as community benchmarks for testing biomass estimation, tree segmentation, and canopy modeling methods. These range from single-site campaigns to multi-continent compilations.</p>
+<p><strong>Notable public deposits include:</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Dataset</th>
+<th>Coverage</th>
+<th>Resolution</th>
+<th>Repository</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Global TLS forest dataset (Brede et al.)</td>
+<td>Temperate &amp; tropical plots, Europe/tropics</td>
+<td>~5–50 pts/cm²</td>
+<td>Zenodo</td>
+</tr>
+<tr class="even">
+<td>ForestScan benchmark plots (UCL)</td>
+<td>UK broadleaf and conifer plots</td>
+<td>High-density multi-scan</td>
+<td>Zenodo</td>
+</tr>
+<tr class="odd">
+<td>Estonian TLS forest plots</td>
+<td>Boreal hemi-boreal plots, 20+ sites</td>
+<td>~10 pts/cm²</td>
+<td>PANGAEA</td>
+</tr>
+<tr class="even">
+<td>TERN Supersite TLS (Australia)</td>
+<td>Tropical savanna and eucalypt forest</td>
+<td>Multi-scan mosaic</td>
+<td>TERN Data Portal</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Typical variables available:</strong> 3D point cloud (LAS/LAZ format), co-registered multi-scan mosaic, plot-level metadata (species, DBH, height), sometimes co-located destructive biomass measurements for allometric validation.</p>
+<p><strong>Key applications:</strong> Allometric model validation, non-destructive biomass estimation, tree segmentation algorithm testing, leaf-on/leaf-off structure comparison, plant area index retrieval</p>
+<div class="callout callout-style-default callout-tip callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Tip
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>The <code>lidR</code> (R) and <code>laspy</code>/<code>open3d</code> (Python) libraries are the standard tools for processing TLS point clouds. The <code>RQSM</code> (R) and <code>TreeQSM</code> (MATLAB) packages reconstruct quantitative structural models (QSM) of individual trees from TLS data, enabling non-destructive volume and biomass estimation.</p>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Search <a href="https://zenodo.org">Zenodo.org</a> with keywords “terrestrial lidar forest” or “TLS forest point cloud” to discover community benchmark deposits. <a href="https://www.pangaea.de">PANGAEA</a> also hosts TLS datasets from research expeditions. Australian TLS data are available via the <a href="https://portal.tern.org.au">TERN Data Portal</a>.</p>
+</div>
+</div>
+<hr>
+</section>
+</section>
+<section id="portals" class="level2">
+<h2 class="anchored" data-anchor-id="portals">Data Portals</h2>
+<p>Multi-source aggregation platforms that host and serve LiDAR point clouds and DEMs from many independent campaigns through a single discovery and download interface.</p>
+<hr>
+<section id="opentopography-multi-source-lidar-and-dem-portal" class="level3">
+<h3 class="anchored" data-anchor-id="opentopography-multi-source-lidar-and-dem-portal">OpenTopography — Multi-Source LiDAR and DEM Portal</h3>
+<p><strong>OpenTopography</strong> is an NSF-funded data portal that provides free, open access to high-resolution LiDAR point clouds, DEMs, and derived products from dozens of airborne LiDAR campaigns and global raster elevation datasets. It serves as a one-stop discovery and processing platform for a wide variety of LiDAR archives.</p>
+<p><strong>Operator:</strong> San Diego Supercomputer Center (SDSC), UNAVCO, and Arizona State University (NSF-funded) <strong>Data types available:</strong> - <strong>Airborne LiDAR point clouds</strong> — NCALM, B4 Fault Zone, EarthScope campaigns, CoastalDEM collections - <strong>Global DEMs</strong> — SRTM (30 m/90 m), ALOS World 3D (30 m), CopDEM (30 m/90 m), TanDEM-X (90 m public release) - <strong>Community-contributed datasets</strong> — Research-grade campaigns from universities and agencies worldwide <strong>Spatial resolution:</strong> Ranges from ~0.25 m (high-density airborne LiDAR) to 30–90 m (global DEMs) <strong>On-demand processing:</strong> Users can request point cloud derivatives (bare-earth DEM, DSM, slope, hillshade) processed directly in the cloud without local downloads <strong>Key applications:</strong> Geomorphology, fault mapping, forest structure, urban morphology, coastal change, landslide monitoring</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>OpenTopography datasets are freely accessible at <a href="https://opentopography.org">OpenTopography.org</a>. Many datasets also offer direct API access for programmatic download.</p>
+</div>
+</div>
+<hr>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>USGS 3DEP data are available via the <a href="https://www.usgs.gov/3d-elevation-program">USGS National Map</a>. NEON AOP data are available via the <a href="https://data.neonscience.org">NEON Data Portal</a>. Visualizations produced with <code>lidR</code>, <code>plotly</code>, and <code>leaflet</code> in R.</p>
+</div>
+</div>
+
+
+</section>
+</section>
+
+</main> <!-- /main -->
+<canvas id="bg-canvas" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:-1;pointer-events:none;"></canvas>
+
+<script>
+(function () {
+  var canvas = document.getElementById('bg-canvas');
+  /* the homepage has its own globe animation: no particle background there */
+  if (document.querySelector('.hp-home')) { canvas.remove(); return; }
+  var ctx = canvas.getContext('2d');
+  var particles = [];
+  var N = 90;
+  var maxDist = 130;
+
+  /* ── Detect dark mode ─────────────────────────────────── */
+  function isDark() {
+    return document.documentElement.getAttribute('data-bs-theme') === 'dark' ||
+           document.body.classList.contains('quarto-dark') ||
+           window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+
+  function dotColor()  { return isDark() ? 'rgba(130,190,255,0.75)' : 'rgba(50,120,200,0.55)'; }
+  function lineColor(a){ return isDark() ? 'rgba(130,190,255,'+a+')' : 'rgba(50,120,200,'+a+')'; }
+
+  /* ── Particle constructor ─────────────────────────────── */
+  function Particle() {
+    this.reset(true);
+  }
+  Particle.prototype.reset = function (initial) {
+    this.x  = Math.random() * canvas.width;
+    this.y  = initial ? Math.random() * canvas.height : -5;
+    this.vx = (Math.random() - 0.5) * 0.45;
+    this.vy = (Math.random() - 0.5) * 0.45;
+    this.r  = Math.random() * 1.8 + 0.8;
+  };
+
+  /* ── Init / resize ────────────────────────────────────── */
+  function init() {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+    if (particles.length === 0) {
+      for (var i = 0; i < N; i++) particles.push(new Particle());
+    }
+  }
+
+  /* ── Animation loop ───────────────────────────────────── */
+  function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    /* connections */
+    for (var i = 0; i < N; i++) {
+      for (var j = i + 1; j < N; j++) {
+        var dx   = particles[i].x - particles[j].x;
+        var dy   = particles[i].y - particles[j].y;
+        var dist = Math.sqrt(dx * dx + dy * dy);
+        if (dist < maxDist) {
+          var alpha = (1 - dist / maxDist) * 0.28;
+          ctx.beginPath();
+          ctx.moveTo(particles[i].x, particles[i].y);
+          ctx.lineTo(particles[j].x, particles[j].y);
+          ctx.strokeStyle = lineColor(alpha);
+          ctx.lineWidth   = 0.6;
+          ctx.stroke();
+        }
+      }
+    }
+
+    /* dots */
+    ctx.fillStyle = dotColor();
+    for (var k = 0; k < N; k++) {
+      var p = particles[k];
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fill();
+
+      p.x += p.vx;
+      p.y += p.vy;
+
+      if (p.x < -10) p.x = canvas.width  + 5;
+      if (p.x > canvas.width  + 10) p.x = -5;
+      if (p.y < -10) p.y = canvas.height + 5;
+      if (p.y > canvas.height + 10) p.y = -5;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  window.addEventListener('resize', function () {
+    canvas.width  = window.innerWidth;
+    canvas.height = window.innerHeight;
+  });
+
+  init();
+  draw();
+})();
+</script>
+<script>
+(function () {
+  "use strict";
+
+  /* ── Block drag-and-drop of images ──────────────────────── */
+  document.addEventListener("dragstart", function (e) {
+    if (e.target.tagName === "IMG") {
+      e.preventDefault();
+    }
+  });
+})();
+</script>
+<script id="quarto-html-after-body" type="application/javascript">
+window.document.addEventListener("DOMContentLoaded", function (event) {
+  const toggleBodyColorMode = (bsSheetEl) => {
+    const mode = bsSheetEl.getAttribute("data-mode");
+    const bodyEl = window.document.querySelector("body");
+    if (mode === "dark") {
+      bodyEl.classList.add("quarto-dark");
+      bodyEl.classList.remove("quarto-light");
+    } else {
+      bodyEl.classList.add("quarto-light");
+      bodyEl.classList.remove("quarto-dark");
+    }
+  }
+  const toggleBodyColorPrimary = () => {
+    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
+    if (bsSheetEl) {
+      toggleBodyColorMode(bsSheetEl);
+    }
+  }
+  toggleBodyColorPrimary();  
+  const disableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'prefetch';
+    }
+  }
+  const enableStylesheet = (stylesheets) => {
+    for (let i=0; i < stylesheets.length; i++) {
+      const stylesheet = stylesheets[i];
+      stylesheet.rel = 'stylesheet';
+    }
+  }
+  const manageTransitions = (selector, allowTransitions) => {
+    const els = window.document.querySelectorAll(selector);
+    for (let i=0; i < els.length; i++) {
+      const el = els[i];
+      if (allowTransitions) {
+        el.classList.remove('notransition');
+      } else {
+        el.classList.add('notransition');
+      }
+    }
+  }
+  const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+    const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+    const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+    let newTheme = '';
+    if(darkModeDefault) {
+      newTheme = isAlternate ? baseTheme : alternateTheme;
+    } else {
+      newTheme = isAlternate ? alternateTheme : baseTheme;
+    }
+    const changeGiscusTheme = () => {
+      // From: https://github.com/giscus/giscus/issues/336
+      const sendMessage = (message) => {
+        const iframe = document.querySelector('iframe.giscus-frame');
+        if (!iframe) return;
+        iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+      }
+      sendMessage({
+        setConfig: {
+          theme: newTheme
+        }
+      });
+    }
+    const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+    if (isGiscussLoaded) {
+      changeGiscusTheme();
+    }
+  }
+  const toggleColorMode = (alternate) => {
+    // Switch the stylesheets
+    const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+    manageTransitions('#quarto-margin-sidebar .nav-link', false);
+    if (alternate) {
+      enableStylesheet(alternateStylesheets);
+      for (const sheetNode of alternateStylesheets) {
+        if (sheetNode.id === "quarto-bootstrap") {
+          toggleBodyColorMode(sheetNode);
+        }
+      }
+    } else {
+      disableStylesheet(alternateStylesheets);
+      toggleBodyColorPrimary();
+    }
+    manageTransitions('#quarto-margin-sidebar .nav-link', true);
+    // Switch the toggles
+    const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+    for (let i=0; i < toggles.length; i++) {
+      const toggle = toggles[i];
+      if (toggle) {
+        if (alternate) {
+          toggle.classList.add("alternate");     
+        } else {
+          toggle.classList.remove("alternate");
+        }
+      }
+    }
+    // Hack to workaround the fact that safari doesn't
+    // properly recolor the scrollbar when toggling (#1455)
+    if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+      manageTransitions("body", false);
+      window.scrollTo(0, 1);
+      setTimeout(() => {
+        window.scrollTo(0, 0);
+        manageTransitions("body", true);
+      }, 40);  
+    }
+  }
+  const isFileUrl = () => { 
+    return window.location.protocol === 'file:';
+  }
+  const hasAlternateSentinel = () => {  
+    let styleSentinel = getColorSchemeSentinel();
+    if (styleSentinel !== null) {
+      return styleSentinel === "alternate";
+    } else {
+      return false;
+    }
+  }
+  const setStyleSentinel = (alternate) => {
+    const value = alternate ? "alternate" : "default";
+    if (!isFileUrl()) {
+      window.localStorage.setItem("quarto-color-scheme", value);
+    } else {
+      localAlternateSentinel = value;
+    }
+  }
+  const getColorSchemeSentinel = () => {
+    if (!isFileUrl()) {
+      const storageValue = window.localStorage.getItem("quarto-color-scheme");
+      return storageValue != null ? storageValue : localAlternateSentinel;
+    } else {
+      return localAlternateSentinel;
+    }
+  }
+  const darkModeDefault = false;
+  let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+  // Dark / light mode switch
+  window.quartoToggleColorScheme = () => {
+    // Read the current dark / light value 
+    let toAlternate = !hasAlternateSentinel();
+    toggleColorMode(toAlternate);
+    setStyleSentinel(toAlternate);
+    toggleGiscusIfUsed(toAlternate, darkModeDefault);
+  };
+  // Ensure there is a toggle, if there isn't float one in the top right
+  if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+    const a = window.document.createElement('a');
+    a.classList.add('top-right');
+    a.classList.add('quarto-color-scheme-toggle');
+    a.href = "";
+    a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+    const i = window.document.createElement("i");
+    i.classList.add('bi');
+    a.appendChild(i);
+    window.document.body.appendChild(a);
+  }
+  // Switch to dark mode if need be
+  if (hasAlternateSentinel()) {
+    toggleColorMode(true);
+  } else {
+    toggleColorMode(false);
+  }
+  const icon = "";
+  const anchorJS = new window.AnchorJS();
+  anchorJS.options = {
+    placement: 'right',
+    icon: icon
+  };
+  anchorJS.add('.anchored');
+  const isCodeAnnotation = (el) => {
+    for (const clz of el.classList) {
+      if (clz.startsWith('code-annotation-')) {                     
+        return true;
+      }
+    }
+    return false;
+  }
+  const onCopySuccess = function(e) {
+    // button target
+    const button = e.trigger;
+    // don't keep focus
+    button.blur();
+    // flash "checked"
+    button.classList.add('code-copy-button-checked');
+    var currentTitle = button.getAttribute("title");
+    button.setAttribute("title", "Copied!");
+    let tooltip;
+    if (window.bootstrap) {
+      button.setAttribute("data-bs-toggle", "tooltip");
+      button.setAttribute("data-bs-placement", "left");
+      button.setAttribute("data-bs-title", "Copied!");
+      tooltip = new bootstrap.Tooltip(button, 
+        { trigger: "manual", 
+          customClass: "code-copy-button-tooltip",
+          offset: [0, -8]});
+      tooltip.show();    
+    }
+    setTimeout(function() {
+      if (tooltip) {
+        tooltip.hide();
+        button.removeAttribute("data-bs-title");
+        button.removeAttribute("data-bs-toggle");
+        button.removeAttribute("data-bs-placement");
+      }
+      button.setAttribute("title", currentTitle);
+      button.classList.remove('code-copy-button-checked');
+    }, 1000);
+    // clear code selection
+    e.clearSelection();
+  }
+  const getTextToCopy = function(trigger) {
+      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+  }
+  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+    text: getTextToCopy
+  });
+  clipboard.on('success', onCopySuccess);
+  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+      text: getTextToCopy,
+      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    });
+    clipboardModal.on('success', onCopySuccess);
+  }
+    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+    var mailtoRegex = new RegExp(/^mailto:/);
+      var filterRegex = new RegExp("https:\/\/programmer112321\.github\.io\/dingjin\/");
+    var isInternal = (href) => {
+        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    }
+    // Inspect non-navigation links and adorn them if external
+ 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+    for (var i=0; i<links.length; i++) {
+      const link = links[i];
+      if (!isInternal(link.href)) {
+        // undo the damage that might have been done by quarto-nav.js in the case of
+        // links that we want to consider external
+        if (link.dataset.originalHref !== undefined) {
+          link.href = link.dataset.originalHref;
+        }
+      }
+    }
+  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+    const config = {
+      allowHTML: true,
+      maxWidth: 500,
+      delay: 100,
+      arrow: false,
+      appendTo: function(el) {
+          return el.parentElement;
+      },
+      interactive: true,
+      interactiveBorder: 10,
+      theme: 'quarto',
+      placement: 'bottom-start',
+    };
+    if (contentFn) {
+      config.content = contentFn;
+    }
+    if (onTriggerFn) {
+      config.onTrigger = onTriggerFn;
+    }
+    if (onUntriggerFn) {
+      config.onUntrigger = onUntriggerFn;
+    }
+    window.tippy(el, config); 
+  }
+  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+  for (var i=0; i<noterefs.length; i++) {
+    const ref = noterefs[i];
+    tippyHover(ref, function() {
+      // use id or data attribute instead here
+      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+      try { href = new URL(href).hash; } catch {}
+      const id = href.replace(/^#\/?/, "");
+      const note = window.document.getElementById(id);
+      if (note) {
+        return note.innerHTML;
+      } else {
+        return "";
+      }
+    });
+  }
+  const xrefs = window.document.querySelectorAll('a.quarto-xref');
+  const processXRef = (id, note) => {
+    // Strip column container classes
+    const stripColumnClz = (el) => {
+      el.classList.remove("page-full", "page-columns");
+      if (el.children) {
+        for (const child of el.children) {
+          stripColumnClz(child);
+        }
+      }
+    }
+    stripColumnClz(note)
+    if (id === null || id.startsWith('sec-')) {
+      // Special case sections, only their first couple elements
+      const container = document.createElement("div");
+      if (note.children && note.children.length > 2) {
+        container.appendChild(note.children[0].cloneNode(true));
+        for (let i = 1; i < note.children.length; i++) {
+          const child = note.children[i];
+          if (child.tagName === "P" && child.innerText === "") {
+            continue;
+          } else {
+            container.appendChild(child.cloneNode(true));
+            break;
+          }
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(container);
+        }
+        return container.innerHTML
+      } else {
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        return note.innerHTML;
+      }
+    } else {
+      // Remove any anchor links if they are present
+      const anchorLink = note.querySelector('a.anchorjs-link');
+      if (anchorLink) {
+        anchorLink.remove();
+      }
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(note);
+      }
+      if (note.classList.contains("callout")) {
+        return note.outerHTML;
+      } else {
+        return note.innerHTML;
+      }
+    }
+  }
+  for (var i=0; i<xrefs.length; i++) {
+    const xref = xrefs[i];
+    tippyHover(xref, undefined, function(instance) {
+      instance.disable();
+      let url = xref.getAttribute('href');
+      let hash = undefined; 
+      if (url.startsWith('#')) {
+        hash = url;
+      } else {
+        try { hash = new URL(url).hash; } catch {}
+      }
+      if (hash) {
+        const id = hash.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note !== null) {
+          try {
+            const html = processXRef(id, note.cloneNode(true));
+            instance.setContent(html);
+          } finally {
+            instance.enable();
+            instance.show();
+          }
+        } else {
+          // See if we can fetch this
+          fetch(url.split('#')[0])
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.getElementById(id);
+            if (note !== null) {
+              const html = processXRef(id, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      } else {
+        // See if we can fetch a full url (with no hash to target)
+        // This is a special case and we should probably do some content thinning / targeting
+        fetch(url)
+        .then(res => res.text())
+        .then(html => {
+          const parser = new DOMParser();
+          const htmlDoc = parser.parseFromString(html, "text/html");
+          const note = htmlDoc.querySelector('main.content');
+          if (note !== null) {
+            // This should only happen for chapter cross references
+            // (since there is no id in the URL)
+            // remove the first header
+            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+              note.children[0].remove();
+            }
+            const html = processXRef(null, note);
+            instance.setContent(html);
+          } 
+        }).finally(() => {
+          instance.enable();
+          instance.show();
+        });
+      }
+    }, function(instance) {
+    });
+  }
+      let selectedAnnoteEl;
+      const selectorForAnnotation = ( cell, annotation) => {
+        let cellAttr = 'data-code-cell="' + cell + '"';
+        let lineAttr = 'data-code-annotation="' +  annotation + '"';
+        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+        return selector;
+      }
+      const selectCodeLines = (annoteEl) => {
+        const doc = window.document;
+        const targetCell = annoteEl.getAttribute("data-target-cell");
+        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+        const lineIds = lines.map((line) => {
+          return targetCell + "-" + line;
+        })
+        let top = null;
+        let height = null;
+        let parent = null;
+        if (lineIds.length > 0) {
+            //compute the position of the single el (top and bottom and make a div)
+            const el = window.document.getElementById(lineIds[0]);
+            top = el.offsetTop;
+            height = el.offsetHeight;
+            parent = el.parentElement.parentElement;
+          if (lineIds.length > 1) {
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+            height = bottom - top;
+          }
+          if (top !== null && height !== null && parent !== null) {
+            // cook up a div (if necessary) and position it 
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            div.style.top = top - 2 + "px";
+            div.style.height = height + 4 + "px";
+            div.style.left = 0;
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            gutterDiv.style.top = top - 2 + "px";
+            gutterDiv.style.height = height + 4 + "px";
+          }
+          selectedAnnoteEl = annoteEl;
+        }
+      };
+      const unselectCodeLines = () => {
+        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+        elementsIds.forEach((elId) => {
+          const div = window.document.getElementById(elId);
+          if (div) {
+            div.remove();
+          }
+        });
+        selectedAnnoteEl = undefined;
+      };
+        // Handle positioning of the toggle
+    window.addEventListener(
+      "resize",
+      throttle(() => {
+        elRect = undefined;
+        if (selectedAnnoteEl) {
+          selectCodeLines(selectedAnnoteEl);
+        }
+      }, 10)
+    );
+    function throttle(fn, ms) {
+    let throttle = false;
+    let timer;
+      return (...args) => {
+        if(!throttle) { // first call gets through
+            fn.apply(this, args);
+            throttle = true;
+        } else { // all the others get throttled
+            if(timer) clearTimeout(timer); // cancel #2
+            timer = setTimeout(() => {
+              fn.apply(this, args);
+              timer = throttle = false;
+            }, ms);
+        }
+      };
+    }
+      // Attach click handler to the DT
+      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+      for (const annoteDlNode of annoteDls) {
+        annoteDlNode.addEventListener('click', (event) => {
+          const clickedEl = event.target;
+          if (clickedEl !== selectedAnnoteEl) {
+            unselectCodeLines();
+            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+            if (activeEl) {
+              activeEl.classList.remove('code-annotation-active');
+            }
+            selectCodeLines(clickedEl);
+            clickedEl.classList.add('code-annotation-active');
+          } else {
+            // Unselect the line
+            unselectCodeLines();
+            clickedEl.classList.remove('code-annotation-active');
+          }
+        });
+      }
+  const findCites = (el) => {
+    const parentEl = el.parentElement;
+    if (parentEl) {
+      const cites = parentEl.dataset.cites;
+      if (cites) {
+        return {
+          el,
+          cites: cites.split(' ')
+        };
+      } else {
+        return findCites(el.parentElement)
+      }
+    } else {
+      return undefined;
+    }
+  };
+  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+  for (var i=0; i<bibliorefs.length; i++) {
+    const ref = bibliorefs[i];
+    const citeInfo = findCites(ref);
+    if (citeInfo) {
+      tippyHover(citeInfo.el, function() {
+        var popup = window.document.createElement('div');
+        citeInfo.cites.forEach(function(cite) {
+          var citeDiv = window.document.createElement('div');
+          citeDiv.classList.add('hanging-indent');
+          citeDiv.classList.add('csl-entry');
+          var biblioDiv = window.document.getElementById('ref-' + cite);
+          if (biblioDiv) {
+            citeDiv.innerHTML = biblioDiv.innerHTML;
+          }
+          popup.appendChild(citeDiv);
+        });
+        return popup.innerHTML;
+      });
+    }
+  }
+});
+</script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+      &nbsp;
+    </div>   
+    <div class="nav-footer-center">
+<p>© 2026 Dingjin Chu. Please cite, and ask before reusing text or figures: <a href="mailto:dingjinchu@gmail.com">dingjinchu@gmail.com</a></p>
+</div>
+    <div class="nav-footer-right">
+      &nbsp;
+    </div>
+  </div>
+</footer>
+
+
+
+
+</body></html>
