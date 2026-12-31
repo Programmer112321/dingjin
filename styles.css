@@ -813,3 +813,23 @@ body.quarto-dark .hp-treeline {
   .hp-temp { width: 196px; }
   .hp-temp-dec { font-size: 1.4rem; }
 }
+
+/* ── Navbar "Data & Methods": two sections in one menu ── */
+.navbar .dropdown-menu .dropdown-header {
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dc-muted);
+}
+
+@media (min-width: 992px) {
+  .dropdown-menu[aria-labelledby="nav-menu-data--methods"].show {
+    column-count: 2;
+    column-gap: 0;
+    column-rule: 1px solid var(--bs-border-color);
+    width: max-content;
+  }
+  .dropdown-menu[aria-labelledby="nav-menu-data--methods"] li { break-inside: avoid; }
+  .dropdown-menu[aria-labelledby="nav-menu-data--methods"] .dropdown-header:not(:first-child) { break-before: column; }
+}

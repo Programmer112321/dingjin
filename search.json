@@ -557,7 +557,7 @@
     "href": "datasets_intro.html#data-access-philosophy",
     "title": "Datasets — Introduction",
     "section": "Data Access Philosophy",
-    "text": "Data Access Philosophy\nAll datasets described on this site are freely and openly accessible to the research community. Where possible, access links point to:\n\nGoogle Earth Engine — for cloud-based analysis without local download\nNASA EarthData / USGS EarthExplorer — for full-resolution archive access\nNEON / FIA data portals — for standardized ecological field data\nZenodo / PANGAEA — for community-deposited research datasets\n\nOpen data accelerates science by enabling reproducibility, cross-study comparisons, and analyses in data-limited regions where ground-based observations are scarce.\n\n\n\n\n\n\nNote\n\n\n\nBrowse each category using the Datasets menu above, or use the table links to jump directly to a section."
+    "text": "Data Access Philosophy\nAll datasets described on this site are freely and openly accessible to the research community. Where possible, access links point to:\n\nGoogle Earth Engine — for cloud-based analysis without local download\nNASA EarthData / USGS EarthExplorer — for full-resolution archive access\nNEON / FIA data portals — for standardized ecological field data\nZenodo / PANGAEA — for community-deposited research datasets\n\nOpen data accelerates science by enabling reproducibility, cross-study comparisons, and analyses in data-limited regions where ground-based observations are scarce.\n\n\n\n\n\n\nNote\n\n\n\nBrowse each category under Data & Methods in the menu above, or use the table links to jump directly to a section."
   },
   {
     "objectID": "datasets_derived.html",
